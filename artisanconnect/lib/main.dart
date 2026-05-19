@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:nhost_flutter_auth/nhost_flutter_auth.dart';
 
-import 'core/theme/app_theme.dart';
+import 'app.dart';
 import 'di/providers.dart';
 import 'firebase_options.dart';
 
@@ -41,36 +41,5 @@ void main() async {
   );
 
   // BACKGROUND: initialize after UI is visible.
-  // Isar service and FCM permission will be wired in subsequent plans.
-}
-
-class ArtisanConnectApp extends StatelessWidget {
-  const ArtisanConnectApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'ArtisanConnect',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
-      home: const _PlaceholderHome(),
-    );
-  }
-}
-
-/// Temporary placeholder screen — will be replaced by GoRouter shell in Plan 02.
-class _PlaceholderHome extends StatelessWidget {
-  const _PlaceholderHome();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          'ArtisanConnect',
-          style: Theme.of(context).textTheme.displayLarge,
-        ),
-      ),
-    );
-  }
+  // Isar service initialized in background; FCM deferred until auth.
 }
