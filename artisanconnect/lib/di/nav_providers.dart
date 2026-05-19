@@ -2,7 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/constants/app_strings.dart';
+import '../presentation/screens/auth/splash_screen.dart';
+import '../presentation/screens/auth/sign_in_screen.dart';
+import '../presentation/screens/auth/onboarding_screen.dart';
+import '../presentation/screens/shell/app_shell.dart';
+import '../presentation/screens/shell/home_screen.dart';
+import '../presentation/screens/shell/activity_screen.dart';
+import '../presentation/screens/shell/messages_screen.dart';
+import '../presentation/screens/shell/profile_screen.dart';
 import 'auth_providers.dart';
 import 'providers.dart';
 
@@ -96,94 +103,4 @@ class _RouterRefreshNotifier extends ChangeNotifier {
     _subscription();
     super.dispose();
   }
-}
-
-// ============================================================================
-// Placeholder screens — will be implemented in subsequent plans.
-// ============================================================================
-
-class SplashScreen extends StatelessWidget {
-  const SplashScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: CircularProgressIndicator()),
-    );
-  }
-}
-
-class SignInScreen extends StatelessWidget {
-  const SignInScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          AppStrings.signInButton,
-          style: Theme.of(context).textTheme.bodyLarge,
-        ),
-      ),
-    );
-  }
-}
-
-class OnboardingScreen extends StatelessWidget {
-  const OnboardingScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.onboardingTitle)),
-      body: const Center(child: Text('Onboarding')),
-    );
-  }
-}
-
-class AppShell extends StatelessWidget {
-  final StatefulNavigationShell navigationShell;
-  const AppShell({super.key, required this.navigationShell});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: navigationShell,
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: navigationShell.currentIndex,
-        onTap: (index) => navigationShell.goBranch(index),
-        items: [
-          BottomNavigationBarItem(icon: const Icon(Icons.home), label: AppStrings.navHome),
-          BottomNavigationBarItem(icon: const Icon(Icons.list_alt), label: AppStrings.navActivity),
-          BottomNavigationBarItem(icon: const Icon(Icons.message), label: AppStrings.navMessages),
-          BottomNavigationBarItem(icon: const Icon(Icons.person), label: AppStrings.navProfile),
-        ],
-      ),
-    );
-  }
-}
-
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Home')));
-}
-
-class ActivityScreen extends StatelessWidget {
-  const ActivityScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Activity')));
-}
-
-class MessagesScreen extends StatelessWidget {
-  const MessagesScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Messages')));
-}
-
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
-  @override
-  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Profile')));
 }
