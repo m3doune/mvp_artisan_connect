@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArtisanConnect — Mise en relation artisans qualifiés & usagers</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0a0a0a;
+    color: #f5f5f5;
+    overflow-x: hidden;
+  }
+
+  .deck {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+
+  .slide-number {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6ee7b7;
+    background: rgba(110,231,183,0.08);
+    border: 1px solid rgba(110,231,183,0.2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    width: fit-content;
+  }
+
+  .tag.blue {
+    color: #93c5fd;
+    background: rgba(147,197,253,0.08);
+    border-color: rgba(147,197,253,0.2);
+  }
+
+  .tag.amber {
+    color: #fcd34d;
+    background: rgba(252,211,77,0.08);
+    border-color: rgba(252,211,77,0.2);
+  }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  .subtitle {
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    max-width: 680px;
+  }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    max-width: 640px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 32px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover {
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  .card-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+  }
+
+  .stat {
+    text-align: left;
+  }
+
+  .stat-number {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    color: #6ee7b7;
+    letter-spacing: -0.03em;
+  }
+
+  .stat-number.blue { color: #93c5fd; }
+  .stat-number.amber { color: #fcd34d; }
+
+  .stat-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+  }
+
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+    max-width: 700px;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .flow-step:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(110,231,183,0.1);
+    border: 1px solid rgba(110,231,183,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #6ee7b7;
+    flex-shrink: 0;
+  }
+
+  .step-content h3 { font-size: 16px; margin-bottom: 4px; }
+  .step-content p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .comparison-col {
+    padding: 32px;
+    border-radius: 16px;
+  }
+
+  .comparison-col.problem {
+    background: rgba(248,113,113,0.04);
+    border: 1px solid rgba(248,113,113,0.12);
+  }
+
+  .comparison-col.solution {
+    background: rgba(110,231,183,0.04);
+    border: 1px solid rgba(110,231,183,0.12);
+  }
+
+  .comparison-col h3 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+
+  .comparison-col.problem h3 { color: #f87171; }
+  .comparison-col.solution h3 { color: #6ee7b7; }
+
+  .comparison-col li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+    list-style: none;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .comparison-col.problem li::before {
+    content: "✕";
+    position: absolute;
+    left: 0;
+    color: #f87171;
+    font-weight: 700;
+  }
+
+  .comparison-col.solution li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #6ee7b7;
+    font-weight: 700;
+  }
+
+  .timeline {
+    margin-top: 40px;
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 40px 24px;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #0a0a0a;
+    border: 2px solid rgba(110,231,183,0.4);
+  }
+
+  .timeline-item.active::before {
+    background: #6ee7b7;
+    border-color: #6ee7b7;
+  }
+
+  .timeline-phase {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6ee7b7;
+    margin-bottom: 6px;
+  }
+
+  .timeline-item:not(.active) .timeline-phase { color: rgba(255,255,255,0.3); }
+
+  .timeline-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+
+  .highlight {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .footer-note {
+    margin-top: 80px;
+    padding: 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  .nav-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0;
+  }
+
+  .nav-dot:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.3);
+  }
+
+  .nav-dot.active {
+    background: #6ee7b7;
+    transform: scale(1.4);
+  }
+
+  @media (max-width: 768px) {
+    .comparison { grid-template-columns: 1fr; }
+    .stat-row { gap: 32px; }
+    .nav-dots { display: none; }
+    .slide { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-dots" id="navDots"></nav>
+
+<div class="deck">
+
+  <!-- SLIDE 1: Cover -->
+  <section class="slide" id="slide-1">
+    <span class="slide-number">01 / 12</span>
+    <div class="tag">Proposition de valeur</div>
+    <h1>ArtisanConnect</h1>
+    <p class="subtitle">La plateforme de mise en relation entre <span class="highlight">artisans vérifiés et qualifiés</span> et les usagers à Dakar.</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-number">3M+</div>
+        <div class="stat-label">Habitants à Dakar</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number blue">85%</div>
+        <div class="stat-label">Informel — pas de vérification</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number amber">0</div>
+        <div class="stat-label">Plateforme dédiée locale</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: The Problem -->
+  <section class="slide" id="slide-2">
+    <span class="slide-number">02 / 12</span>
+    <div class="tag">Le problème</div>
+    <h2>Trouver un bon artisan<br>à Dakar, c'est un parcours</h2>
+    <p class="body-text">Aujourd'hui, si vous avez une fuite d'eau, un problème électrique ou besoin d'un maçon, vous devez :</p>
+    <div class="comparison">
+      <div class="comparison-col problem">
+        <h3>La réalité actuelle</h3>
+        <ul>
+          <li>Demander au voisin, au hasard</li>
+          <li>Aucune garantie de compétence</li>
+          <li>Prix négociés à l'aveugle</li>
+          <li>Aucun recours en cas de malfaçon</li>
+          <li>Artisans sérieux invisibles en ligne</li>
+          <li>Pas de transparence sur les tarifs</li>
+        </ul>
+      </div>
+      <div class="comparison-col solution">
+        <h3>Notre solution</h3>
+        <ul>
+          <li>Recherche par métier et zone géographique</li>
+          <li>Artisans vérifiés (identité, carte pro, selfie)</li>
+          <li>Frais de déplacement affichés avant contact</li>
+          <li>Avis et notes de la communauté</li>
+          <li>Visibilité pour les artisans qualifiés</li>
+          <li>Tarification transparente dès le profil</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: The Solution -->
+  <section class="slide" id="slide-3">
+    <span class="slide-number">03 / 12</span>
+    <div class="tag">La solution</div>
+    <h2>Une marketplace de<br>confiance pour les services</h2>
+    <p class="body-text">ArtisanConnect connecte les usagers qui ont un besoin avec des artisans vérifiés, dans leur zone géographique, avec une transparence totale sur les compétences, les tarifs et la réputation.</p>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-icon">🔍</span>
+        <h3>Trouver</h3>
+        <p>Recherche par métier, zone, disponibilité. Filtres par note, prix, distance.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">✅</span>
+        <h3>Vérifier</h3>
+        <p>Chaque artisan passe une vérification en 3 étapes : identité, carte professionnelle, selfie de validation.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⭐</span>
+        <h3>Noter</h3>
+        <p>Après chaque intervention, l'usager note et commente. La communauté construit la confiance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: How it works - User flow -->
+  <section class="slide" id="slide-4">
+    <span class="slide-number">04 / 12</span>
+    <div class="tag">Parcours usager</div>
+    <h2>Comment ça marche<br>pour le client ?</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Inscription en 30 secondes</h3>
+          <p>Numéro de téléphone + code OTP. Pas d'email requis.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Recherche ou demande ouverte</h3>
+          <p>Soit je cherche un plombier dans mes quartiers, soit je poste "j'ai une fuite" et les artisans de ma zone répondent.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Contact via chat intégré</h3>
+          <p>Messages texte ou vocaux. Je vois les frais de déplacement avant de m'engager.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Intervention et paiement</h3>
+          <p>L'artisan intervient. Je paie en cash ou via Wave / Orange Money.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Notation et avis</h3>
+          <p>Je note l'artisan (étoiles + tags + photo du résultat). Mon avis aide la communauté.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: How it works - Artisan flow -->
+  <section class="slide" id="slide-5">
+    <span class="slide-number">05 / 12</span>
+    <div class="tag">Parcours artisan</div>
+    <h2>Comment ça marche<br>pour l'artisan ?</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Inscription rapide</h3>
+          <p>Numéro + OTP. Puis complétion du profil : métier, compétences, zone d'intervention, frais de déplacement.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Vérification en 3 étapes</h3>
+          <p>Photo d'identité, carte professionnelle, selfie de validation. Badge "vérifié" après approval admin.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Réception des demandes</h3>
+          <p>Notifications push pour les demandes dans sa zone. Peut aussi être contacté directement.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Intervention et paiement</h3>
+          <p>Intervention chez le client. Paiement cash ou mobile money. Construction de sa réputation.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Visibilité croissante</h3>
+          <p>Plus il a de bonnes notes, plus il apparaît en haut des résultats. Cercle vertueux.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: Trust & Verification -->
+  <section class="slide" id="slide-6">
+    <span class="slide-number">06 / 12</span>
+    <div class="tag blue">Confiance</div>
+    <h2>La confiance est<br>notre produit principal</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-icon">🪪</span>
+        <h3>Identité vérifiée</h3>
+        <p>Photo d'identité obligatoire. Vérification manuelle par l'équipe admin.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📋</span>
+        <h3>Carte professionnelle</h3>
+        <p>Photo de la carte pro ou diplôme. Stockée de manière sécurisée, visible uniquement par l'admin.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🤳</span>
+        <h3>Selfie de validation</h3>
+        <p>Photo du visage pour confirmer que la personne correspond à la pièce d'identité.</p>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top: 24px;">
+      <div class="card">
+        <span class="card-icon">⭐</span>
+        <h3>Avis publics</h3>
+        <p>Notes, tags ("ponctuel", "travail propre"), photos du résultat. Avis non anonymes pour la crédibilité.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <h3>Gestion des litiges</h3>
+        <p>Signalement via l'app. Médiation manuelle par l'équipe. Blocage avec motif obligatoire entre utilisateurs.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏅</span>
+        <h3>Badge "Vérifié+"</h3>
+        <p>Niveau supérieur pour les artisans avec diplômes validés et historique irréprochable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: Market -->
+  <section class="slide" id="slide-7">
+    <span class="slide-number">07 / 12</span>
+    <div class="tag">Marché cible</div>
+    <h2>D'abord Dakar.<br>Ensuite, le Sénégal.</h2>
+    <p class="body-text">On commence par Dakar pour une raison simple : <span class="highlight">la vérification et la confiance se construisent localement</span>.</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-number">3M+</div>
+        <div class="stat-label">Population de Dakar</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number blue">10+</div>
+        <div class="stat-label">Métiers cibles (plombier, électricien, maçon, menuisier, peintre, etc.)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number amber">19</div>
+        <div class="stat-label">Communes couvertes</div>
+      </div>
+    </div>
+    <p class="body-text" style="margin-top: 32px;">Chaque commune est une zone d'intervention configurable. Les artisans déclarent où ils travaillent.</p>
+  </section>
+
+  <!-- SLIDE 8: Business Model -->
+  <section class="slide" id="slide-8">
+    <span class="slide-number">08 / 12</span>
+    <div class="tag amber">Business model</div>
+    <h2>Gratuit au début.<br>Monétisation progressive.</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-icon">🚀</span>
+        <h3>Phase 1 — Lancement (MVP)</h3>
+        <p><strong>100% gratuit.</strong> L'objectif est d'acquérir du volume : usagers ET artisans. La confiance se construit par l'usage, pas par le paiement.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💰</span>
+        <h3>Phase 2 — Monétisation</h3>
+        <p><strong>Système de crédits :</strong> l'artisan achète des crédits pour consulter les demandes ouvertes.<br><br><strong>Abonnement optionnel :</strong> forfait mensuel pour demandes illimitées + badge prioritaire.<br><br>Les deux modèles coexistent.</p>
+      </div>
+    </div>
+    <p class="body-text" style="margin-top: 32px;">Le paiement est intégré dès le départ (Wave, Orange Money, cash) pour que la transition vers la monétisation soit transparente.</p>
+  </section>
+
+  <!-- SLIDE 9: Features -->
+  <section class="slide" id="slide-9">
+    <span class="slide-number">09 / 12</span>
+    <div class="tag blue">Fonctionnalités</div>
+    <h2>Le MVP en un coup d'œil</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-icon">📱</span>
+        <h3>Application mobile</h3>
+        <p>Flutter — une seule application pour Android et iOS. Interface fluide, rapide, adaptée au contexte local.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💬</span>
+        <h3>Chat intégré</h3>
+        <p>Messages texte et vocaux. Historique conservé. Utile en cas de litige.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📍</span>
+        <h3>Géolocalisation</h3>
+        <p>Matching par zone (commune/quartier). GPS temps réel en version 2.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔔</span>
+        <h3>Notifications push</h3>
+        <p>Alertes en temps réel : nouvelles demandes, réponses chat, statut de vérification, rappels RDV.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📴</span>
+        <h3>Mode offline</h3>
+        <p>Cache local pour les données essentielles. Synchronisation automatique au retour du réseau.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛠️</span>
+        <h3>Dashboard admin</h3>
+        <p>Validation KYC, gestion des litiges, modération des avis, statistiques — tout dans une interface centralisée.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: Technology -->
+  <section class="slide" id="slide-10">
+    <span class="slide-number">10 / 12</span>
+    <div class="tag">Technologie</div>
+    <h2>Stack technique<br>simple et efficace</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-icon">📱</span>
+        <h3>Frontend — Flutter</h3>
+        <p>Application mobile cross-platform (Android + iOS). Performance native, une seule codebase. Cache local avec synchronisation intelligente.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚙️</span>
+        <h3>Backend — Directus</h3>
+        <p>Backend headless open-source. API REST + GraphQL auto-générée. Gestion des rôles, fichiers, géolocalisation. Dashboard admin intégré. Réduit le temps de développement de 60%.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔔</span>
+        <h3>Notifications — FCM</h3>
+        <p>Firebase Cloud Messaging pour les push notifications. Déclenché par les webhooks Directus via un mini-service intermédiaire.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💳</span>
+        <h3>Paiement — Wave / OM</h3>
+        <p>Intégration Wave et Orange Money pour les paiements in-app. Cash toujours disponible comme alternative.</p>
+      </div>
+    </div>
+    <p class="body-text" style="margin-top: 32px;">Cette stack permet de livrer un MVP fonctionnel en <span class="highlight">4 à 6 semaines</span> au lieu de 3 à 4 mois avec un backend custom.</p>
+  </section>
+
+  <!-- SLIDE 11: Roadmap -->
+  <section class="slide" id="slide-11">
+    <span class="slide-number">11 / 12</span>
+    <div class="tag">Roadmap</div>
+    <h2>Plan de développement</h2>
+    <div class="timeline">
+      <div class="timeline-item active">
+        <div class="timeline-phase">Phase 1 — Semaines 1-2</div>
+        <div class="timeline-title">Fondations</div>
+        <div class="timeline-desc">Configuration Directus (schéma de données, rôles, permissions). Setup du projet Flutter. Authentification téléphone + OTP.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase 2 — Semaines 3-4</div>
+        <div class="timeline-title">Cœur du produit</div>
+        <div class="timeline-desc">Profils artisans, vérification KYC, recherche par métier/zone, demande ouverte + réservation directe, chat intégré avec messages vocaux.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase 3 — Semaines 5-6</div>
+        <div class="timeline-title">Finitions et lancement</div>
+        <div class="timeline-desc">Système de notation, notifications push, mode offline, dashboard admin, tests, déploiement beta.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase 4 — V2 (post-lancement)</div>
+        <div class="timeline-title">Scale et monétisation</div>
+        <div class="timeline-desc">Matching automatique, GPS temps réel, système de crédits + abonnements, paiement Wave/OM intégré, support Wolof, expansion hors Dakar.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: Next steps -->
+  <section class="slide" id="slide-12">
+    <span class="slide-number">12 / 12</span>
+    <div class="tag">Prochaines étapes</div>
+    <h2>On commence ?</h2>
+    <p class="subtitle">Les décisions clés sont prises. La prochaine étape est la <span class="highlight">planification technique détaillée</span> : schéma de données Directus, architecture Flutter, plan de développement sprint par sprint.</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-number">20</div>
+        <div class="stat-label">Décisions validées</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number blue">4-6</div>
+        <div class="stat-label">Semaines pour le MVP</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number amber">3</div>
+        <div class="stat-label">Rôles utilisateurs</div>
+      </div>
+    </div>
+    <div class="footer-note">
+      ArtisanConnect — Document fonctionnel — 2026
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const navDots = document.getElementById('navDots');
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot';
+    dot.addEventListener('click', () => slides[i].scrollIntoView({ behavior: 'smooth' }));
+    navDots.appendChild(dot);
+  });
+
+  const dots = document.querySelectorAll('.nav-dot');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(slides).indexOf(entry.target);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

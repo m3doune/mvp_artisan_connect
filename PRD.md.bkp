@@ -1,0 +1,776 @@
+# PRD — ArtisanConnect
+
+> **Version :** 1.0
+> **Date :** 2026-05-18
+> **Statut :** Validé — prêt pour la planification technique
+> **Stack :** Flutter (mobile) + Directus (backend) + FCM (notifications)
+> **Marché :** Dakar, Sénégal — MVP 100% gratuit
+
+---
+
+## 1. Vision
+
+ArtisanConnect est une marketplace mobile de mise en relation entre **artisans vérifiés et qualifiés** et les **usagers** à Dakar. Le produit résout le problème de confiance dans le secteur informel des services à domicile en offrant :
+
+- Vérification d'identité des artisans (3 couches)
+- Transparence tarifaire (frais de déplacement affichés)
+- Système de notation communautaire
+- Communication sécurisée (chat intégré avec messages vocaux)
+
+**Phase 1 (MVP) :** 100% gratuit, acquisition de volume.
+**Phase 2 (post-MVP) :** Monétisation via crédits (consultation de demandes) + abonnement optionnel.
+
+---
+
+## 2. Rôles et Permissions
+
+### 2.1 Rôles Directus
+
+| Rôle | Clé | Accès |
+|---|---|---|
+| **Usager** | `customer` | Créer des demandes, réserver, chatter, noter, signaler |
+| **Artisan** | `artisan` | Gérer son profil, recevoir/postuler aux demandes, chatter, voir son solde crédits (V2) |
+| **Admin** | `admin` | Tout accès — validation KYC, modération, gestion litiges, statistiques |
+
+### 2.2 Matrice d'accès simplifiée
+
+| Collection | Usager | Artisan | Admin |
+|---|---|---|---|
+| `profiles` | Lire le sien, lire les artisans | Lire le sien, lire les usagers liés | Tout |
+| `artisan_profiles` | Lire (public) | Lire/écrire le sien | Tout |
+| `requests` | Créer, lire les siennes | Lire (zone), postuler | Tout |
+| `bookings` | Créer, lire les siennes | Lire/écrire les siennes | Tout |
+| `reviews` | Créer (après booking), lire | Lire, répondre (1×) | Tout + suppression |
+| `messages` | Envoyer/recevoir | Envoyer/recevoir | Lecture (litiges) |
+| `kyc_documents` | Aucun | Soumettre les siens | Lire/valider/rejeter |
+| `credit_transactions` | Aucun | Lire le sien | Tout |
+| `subscriptions` | Aucun | Lire le sien | Tout |
+| `reports` | Créer | Créer | Tout + résolution |
+| `zones` | Lire | Lire | CRUD |
+| `categories` | Lire | Lire | CRUD |
+| `skills` | Lire | Lire | CRUD |
+
+---
+
+## 3. Schéma de Données Directus
+
+### 3.1 `directus_users` (natif, étendu)
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | Identifiant unique |
+| `email` | String | Optionnel |
+| `phone` | String | **Identifiant principal** — unique |
+| `role` | M2O → directus_roles | `customer`, `artisan`, `admin` |
+| `status` | String | `active`, `suspended`, `pending_kyc` |
+| `first_name` | String | |
+| `last_name` | String | |
+| `avatar` | M2O → directus_files | Photo de profil |
+| `phone_verified` | Boolean | True après OTP validé |
+| `created_at` | Timestamp | |
+| `updated_at` | Timestamp | |
+
+### 3.2 `profiles` (extension utilisateur)
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `user_id` | M2O → directus_users | Unique |
+| `bio` | Text | Description courte |
+| `preferred_language` | String | `fr` (prêt pour `wo`) |
+| `notification_enabled` | Boolean | Default true |
+| `blocked_users` | M2M → directus_users | Utilisateurs bloqués |
+| `created_at` | Timestamp | |
+| `updated_at` | Timestamp | |
+
+### 3.3 `categories`
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `name` | String | Ex: "Plombier", "Électricien", "Maçon" |
+| `slug` | String | Ex: "plombier", "electricien" |
+| `icon` | String | Nom d'icône (Material/Flutter) |
+| `description` | Text | |
+| `is_active` | Boolean | |
+| `sort_order` | Integer | Ordre d'affichage |
+
+### 3.4 `skills`
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `category_id` | M2O → categories | Catégorie parente |
+| `name` | String | Ex: "Réparation fuite", "Installation compteur" |
+| `description` | Text | |
+
+### 3.5 `artisan_profiles`
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `user_id` | M2O → directus_users | Unique |
+| `categories` | M2M → categories | **Multi-catégories supportées** |
+| `skills` | M2M → skills | Compétences spécifiques |
+| `bio` | Text | Description de l'activité |
+| `years_experience` | Integer | |
+| `min_displacement_fee` | Integer | Frais de déplacement minimum (FCFA) |
+| `payment_methods` | JSON | `["cash", "wave", "orange_money"]` |
+| `is_verified` | Boolean | Badge vérifié de base |
+| `is_verified_plus` | Boolean | Badge vérifié+ (diplômes validés) |
+| `verification_status` | String | `pending`, `approved`, `rejected` |
+| `average_rating` | Float | Calculé automatiquement |
+| `total_reviews` | Integer | |
+| `total_completed_jobs` | Integer | |
+| `created_at` | Timestamp | |
+| `updated_at` | Timestamp | |
+
+### 3.6 `kyc_documents`
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `artisan_id` | M2O → artisan_profiles | |
+| `id_photo` | M2O → directus_files | Photo d'identité |
+| `professional_card_photo` | M2O → directus_files | Carte professionnelle |
+| `selfie_photo` | M2O → directus_files | Selfie de validation |
+| `diploma_photos` | M2O → directus_files (multiple) | Optionnel — bonus |
+| `review_notes` | Text | Notes de l'admin |
+| `reviewed_by` | M2O → directus_users | Admin qui a validé |
+| `reviewed_at` | Timestamp | |
+| `status` | String | `pending`, `approved`, `rejected` |
+| `rejection_reason` | Text | Si rejeté |
+| `created_at` | Timestamp | |
+| `updated_at` | Timestamp | |
+
+### 3.7 `zones`
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `name` | String | Ex: "Plateau", "Almadies", "Médina" |
+| `parent_zone_id` | M2O → zones | Hiérarchie: Commune → Quartier |
+| `type` | String | `commune` ou `quartier` |
+| `coordinates` | JSON | Polygone ou point GPS |
+| `is_active` | Boolean | |
+
+### 3.8 `artisan_zones` (relation M2M)
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `artisan_id` | M2O → artisan_profiles | |
+| `zone_id` | M2O → zones | Zone d'intervention |
+
+### 3.9 `requests` (demandes ouvertes)
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `customer_id` | M2O → directus_users | |
+| `category_id` | M2O → categories | Métier recherché |
+| `description` | Text | Description du besoin |
+| `photos` | M2M → directus_files | Photos du problème (optionnel) |
+| `zone_id` | M2O → zones | Zone où l'intervention est nécessaire |
+| `address_details` | Text | Précisions d'adresse |
+| `urgency` | String | `low`, `medium`, `high`, `emergency` |
+| `status` | String | `open`, `in_progress`, `completed`, `cancelled`, `expired` |
+| `assigned_artisan_id` | M2O → artisan_profiles | Artisan qui a pris la demande |
+| `created_at` | Timestamp | |
+| `updated_at` | Timestamp |
+| `expires_at` | Timestamp | Auto-expiration après 48h |
+
+### 3.10 `bookings` (réservations directes)
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `customer_id` | M2O → directus_users | |
+| `artisan_id` | M2O → artisan_profiles | |
+| `category_id` | M2O → categories | |
+| `description` | Text | Description du besoin |
+| `zone_id` | M2O → zones | |
+| `address_details` | Text | |
+| `scheduled_date` | DateTime | Date/heure souhaitée |
+| `status` | String | `pending`, `accepted`, `rejected`, `in_progress`, `completed`, `cancelled`, `no_show` |
+| `payment_method` | String | `cash`, `wave`, `orange_money` |
+| `payment_status` | String | `unpaid`, `paid`, `refunded` |
+| `final_amount` | Integer | Montant final (FCFA) — optionnel |
+| `cancellation_reason` | Text | |
+| `created_at` | Timestamp | |
+| `updated_at` | Timestamp | |
+
+### 3.11 `reviews`
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `booking_id` | M2O → bookings | Réservation liée |
+| `customer_id` | M2O → directus_users | |
+| `artisan_id` | M2O → artisan_profiles | |
+| `rating` | Integer | 1-5 |
+| `tags` | JSON | `["ponctuel", "travail_propre", "prix_respecté"]` |
+| `comment` | Text | Optionnel |
+| `photos` | M2M → directus_files | Photos du résultat (optionnel) |
+| `is_public` | Boolean | Default true |
+| `artisan_response` | Text | Réponse de l'artisan (1× max) |
+| `artisan_response_at` | Timestamp | |
+| `created_at` | Timestamp | |
+| `updated_at` | Timestamp | |
+
+### 3.12 `messages`
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `sender_id` | M2O → directus_users | |
+| `receiver_id` | M2O → directus_users | |
+| `booking_id` | M2O → bookings | Contexte (optionnel) |
+| `request_id` | M2O → requests | Contexte (optionnel) |
+| `content` | Text | Message texte |
+| `audio_file` | M2O → directus_files | Message vocal (.m4a) |
+| `message_type` | String | `text`, `audio`, `system` |
+| `is_read` | Boolean | |
+| `read_at` | Timestamp | |
+| `created_at` | Timestamp | |
+
+### 3.13 `reports` (litiges et signalements)
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `reporter_id` | M2O → directus_users | |
+| `reported_user_id` | M2O → directus_users | |
+| `booking_id` | M2O → bookings | Contexte |
+| `reason` | String | `no_show`, `poor_work`, `overcharging`, `harassment`, `other` |
+| `description` | Text | Détails |
+| `evidence_photos` | M2M → directus_files | |
+| `status` | String | `open`, `under_review`, `resolved`, `dismissed` |
+| `resolution_notes` | Text | Notes de l'admin |
+| `resolved_by` | M2O → directus_users | |
+| `resolved_at` | Timestamp | |
+| `created_at` | Timestamp | |
+| `updated_at` | Timestamp | |
+
+### 3.14 `blocks` (blocages entre utilisateurs)
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `blocker_id` | M2O → directus_users | |
+| `blocked_id` | M2O → directus_users | |
+| `reason` | String | Motif obligatoire |
+| `reason_details` | Text | Détails optionnels |
+| `created_at` | Timestamp | |
+
+### 3.15 `credit_transactions` (V2 — monétisation)
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `artisan_id` | M2O → artisan_profiles | |
+| `type` | String | `purchase`, `consumption`, `refund`, `bonus` |
+| `amount` | Integer | Nombre de crédits (+ ou -) |
+| `balance_after` | Integer | Solde après transaction |
+| `reference_id` | UUID | ID de la demande consommée (si consumption) |
+| `payment_reference` | String | Ref Wave/OM (si purchase) |
+| `created_at` | Timestamp | |
+
+### 3.16 `subscriptions` (V2 — monétisation)
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `artisan_id` | M2O → artisan_profiles | |
+| `plan` | String | `basic`, `premium` |
+| `start_date` | Date | |
+| `end_date` | Date | |
+| `status` | String | `active`, `expired`, `cancelled` |
+| `auto_renew` | Boolean | |
+| `payment_reference` | String | Ref Wave/OM |
+| `created_at` | Timestamp | |
+| `updated_at` | Timestamp | |
+
+### 3.17 `app_settings`
+
+| Champ | Type | Description |
+|---|---|---|
+| `id` | UUID | |
+| `key` | String | Unique |
+| `value` | JSON | |
+
+Clés prévues :
+- `monetization_mode` : `"off"` | `"credits"` | `"hybrid"`
+- `credit_price_per_unit` : `500` (FCFA)
+- `subscription_prices` : `{"basic": 5000, "premium": 15000}`
+- `request_expiry_hours` : `48`
+- `max_displacement_fee` : `50000` (FCFA)
+
+---
+
+## 4. Fonctionnalités Détaillées
+
+### 4.1 Authentification
+
+**Flux :**
+1. L'utilisateur entre son numéro de téléphone
+2. Envoi d'un OTP par SMS (via provider Directus ou service externe)
+3. Validation du code → création du compte si nouveau
+4. Redirection vers le flux approprié (usager ou artisan)
+
+**Onboarding artisan (2 étapes) :**
+- **Étape 1 :** Numéro + OTP → accès limité (explorer, pas recevoir de demandes)
+- **Étape 2 :** Complétion profil + soumission KYC → accès complet après validation
+
+**Sécurité :**
+- Rate limiting sur les envois d'OTP (max 3/heure)
+- Token JWT géré par Directus
+- Refresh token avec expiration 7 jours
+
+### 4.2 Vérification KYC
+
+**Documents requis :**
+1. Photo d'identité (pièce d'identité)
+2. Photo de la carte professionnelle
+3. Selfie du visage (validation automatique future, manuelle MVP)
+
+**Workflow :**
+```
+Artisan soumet → status: pending
+       ↓
+Admin review (dashboard Directus)
+       ↓
+    ┌──┴──┐
+    ↓     ↓
+approved  rejected (+ raison)
+    ↓         ↓
+is_verified  peut resoumettre
+```
+
+**Badge Vérifié+ :**
+- Requis : KYC approuvé + diplômes validés + min 5 avis positifs
+- Avantage : priorité dans les résultats de recherche
+
+### 4.3 Recherche et Mise en Relation
+
+**Mode 1 — Recherche libre :**
+- Filtres : catégorie, zone, note min, frais de déplacement max, disponibilité
+- Tri : pertinence (note × distance × vérification)
+- Pagination : 20 résultats par page
+
+**Mode 2 — Demande ouverte :**
+- L'usager poste : catégorie + description + zone + urgence + photos optionnelles
+- Notification push à tous les artisans de la zone
+- Les artisans peuvent postuler (coûte 1 crédit en V2)
+- L'usager voit les candidatures et choisit
+- Expiration automatique après 48h
+
+**Mode 3 — Réservation directe :**
+- L'usager sélectionne un artisan → crée un booking avec date/heure
+- L'artisan accepte ou refuse
+- Si accepté → statut `accepted`, notification à l'usager
+
+### 4.4 Chat Intégré
+
+**Types de messages :**
+- Texte (max 2000 caractères)
+- Audio (.m4a, max 2 minutes, compression côté Flutter)
+- Système (ex: "Réservation acceptée", "Intervention terminée")
+
+**Règles :**
+- Chat disponible uniquement après un booking accepté ou une demande ouverte avec candidature
+- Historique conservé indéfiniment
+- Admin peut lire les messages en cas de litige
+- Messages envoyés offline → mis en file, synchronisés au retour réseau
+
+**Indicateurs :**
+- Non lu (badge sur la conversation)
+- En cours de saisie (typing indicator) — V2
+
+### 4.5 Système de Notation
+
+**Déclencheur :** Disponible après qu'un booking passe en statut `completed`.
+
+**Champs :**
+- Note : 1-5 étoiles (obligatoire)
+- Tags : sélection multiple parmi une liste prédéfinie
+  - `ponctuel`, `travail_propre`, `prix_respecté`, `communicatif`, `professionnel`, `rapide`
+- Commentaire : texte libre (optionnel, max 500 caractères)
+- Photos : jusqu'à 3 photos du résultat (optionnel)
+
+**Règles :**
+- 1 avis par booking
+- Non anonyme (nom de l'usager affiché)
+- Artisan peut répondre 1 fois (max 300 caractères)
+- Suppression uniquement par admin en cas de litige validé
+- Calcul de `average_rating` : moyenne pondérée sur les 12 derniers mois
+
+### 4.6 Notifications Push
+
+**Événements déclencheurs (webhooks Directus → mini-service → FCM) :**
+
+| Événement | Destinataire | Canal |
+|---|---|---|
+| Nouvelle demande ouverte | Artisans de la zone | Push |
+| Candidature reçue | Usager | Push |
+| Booking accepté/refusé | Usager | Push |
+| Nouveau message | Destinataire | Push |
+| KYC validé/rejeté | Artisan | Push |
+| Rappel RDV (2h avant) | Artisan + Usager | Push |
+| Nouveau review | Artisan | Push |
+| Litige créé | Admin | Push |
+
+**Mini-service FCM :**
+- Écoute les webhooks Directus
+- Mappe les événements aux templates de notification
+- Envoie via Firebase Cloud Messaging
+- Stockage des tokens FCM par utilisateur (collection `user_devices`)
+
+### 4.7 Mode Offline
+
+**Données cachées localement (Flutter — Isar/Hive) :**
+- Profil utilisateur
+- Bookings à venir (30 jours)
+- Conversations récentes (50 derniers messages)
+- Résultats de recherche récents (cache 1h)
+- Zones et catégories (statiques)
+
+**File d'écriture offline :**
+- Messages envoyés sans connexion → stockés localement
+- Synchronisation automatique au retour du réseau
+- Gestion des conflits : dernier écrit gagne (sauf pour les bookings)
+
+### 4.8 Gestion des Litiges
+
+**Flux :**
+1. Usager ou artisan crée un report (motif obligatoire + description + preuves)
+2. Notification à l'admin
+3. Admin investigue (accès au chat, historique, photos)
+4. Admin résout : `resolved` (sanction) ou `dismissed` (non fondé)
+5. Notification aux deux parties
+
+**Sanctions possibles (V2) :**
+- Avertissement
+- Suspension temporaire (7 jours)
+- Suspension permanente
+
+### 4.9 Blocage Utilisateur
+
+- Motif obligatoire (liste : `comportement_inapproprié`, `harcèlement`, `arnaque`, `autre`)
+- Détails optionnels
+- L'utilisateur bloqué ne peut plus :
+  - Voir le profil du bloqueur
+  - Envoyer de messages
+  - Répondre à ses demandes/bookings
+- Unilatéral (pas de notification au bloqué)
+
+---
+
+## 5. Architecture Technique
+
+### 5.1 Diagramme d'architecture
+
+```
+┌─────────────────────────────────────────────────────┐
+│                    Application Flutter               │
+│  ┌──────────┐  ┌──────────┐  ┌──────────────────┐   │
+│  │  Auth    │  │  Chat    │  │  Recherche/      │   │
+│  │  (OTP)   │  │  (text/  │  │  Booking         │   │
+│  │          │  │   audio) │  │                  │   │
+│  └────┬─────┘  └────┬─────┘  └────────┬─────────┘   │
+│       │              │                 │             │
+│  ┌────┴──────────────┴─────────────────┴─────────┐   │
+│  │           Cache Local (Isar/Hive)              │   │
+│  │  Offline queue + données essentielles         │   │
+│  └────────────────────┬──────────────────────────┘   │
+└───────────────────────┼──────────────────────────────┘
+                        │ HTTPS
+                        ▼
+┌──────────────────────────────────────────────────────┐
+│                    Directus (Backend)                  │
+│  ┌──────────┐  ┌──────────┐  ┌──────────────────┐    │
+│  │  Auth    │  │  API     │  │  Dashboard       │    │
+│  │  JWT     │  │  REST/   │  │  Admin (KYC,     │    │
+│  │          │  │  GraphQL │  │  Litiges, Stats) │    │
+│  └────┬─────┘  └────┬─────┘  └────────┬─────────┘    │
+│       │              │                 │              │
+│  ┌────┴──────────────┴─────────────────┴──────────┐  │
+│  │              PostgreSQL Database                │  │
+│  │  (incl. PostGIS pour géolocalisation V2)       │  │
+│  └────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐│
+│  │  Directus Files (stockage local, images compressées)│
+│  └──────────────────────────────────────────────────┘│
+└───────────────────────┬──────────────────────────────┘
+                        │ Webhooks
+                        ▼
+┌──────────────────────────────────────────────────────┐
+│              Mini-service Notifications               │
+│  ┌──────────────────────────────────────────────────┐│
+│  │  Reçoit webhooks → Mappe templates → FCM → Push  ││
+│  └──────────────────────────────────────────────────┘│
+└───────────────────────┬──────────────────────────────┘
+                        │
+                        ▼
+              ┌─────────────────┐
+              │  Firebase (FCM) │
+              └─────────────────┘
+```
+
+### 5.2 API Endpoints Directus (REST)
+
+Les endpoints sont auto-générés par Directus. Voici les principaux :
+
+| Méthode | Endpoint | Description | Rôle |
+|---|---|---|---|
+| POST | `/auth/otp/request` | Demande OTP | Public |
+| POST | `/auth/otp/verify` | Vérifie OTP → JWT | Public |
+| GET | `/items/artisan_profiles` | Liste artisans (filtres) | Usager |
+| GET | `/items/artisan_profiles/{id}` | Détail artisan | Usager |
+| POST | `/items/requests` | Créer demande ouverte | Usager |
+| GET | `/items/requests` | Liste demandes (zone) | Artisan |
+| POST | `/items/bookings` | Créer réservation | Usager |
+| PATCH | `/items/bookings/{id}` | Accepter/refuser | Artisan |
+| POST | `/items/messages` | Envoyer message | Usager/Artisan |
+| GET | `/items/messages` | Historique conversation | Usager/Artisan |
+| POST | `/items/reviews` | Créer avis | Usager |
+| PATCH | `/items/reviews/{id}` | Répondre avis | Artisan |
+| POST | `/items/kyc_documents` | Soumettre KYC | Artisan |
+| GET | `/items/reports` | Liste litiges | Admin |
+| PATCH | `/items/reports/{id}` | Résoudre litige | Admin |
+
+### 5.3 Webhooks Directus
+
+| Événement | Hook | Action mini-service |
+|---|---|---|
+| `requests.items.create` | Nouvelle demande | Push aux artisans de la zone |
+| `bookings.items.update` | Statut changé | Push au client |
+| `messages.items.create` | Nouveau message | Push au destinataire |
+| `kyc_documents.items.update` | KYC reviewé | Push à l'artisan |
+| `reviews.items.create` | Nouvel avis | Push à l'artisan |
+| `reports.items.create` | Nouveau litige | Push à l'admin |
+
+### 5.4 Structure du Projet Flutter
+
+```
+lib/
+├── main.dart
+├── core/
+│   ├── constants/          # Couleurs, strings, dimensions
+│   ├── theme/              # ThemeData (light/dark)
+│   ├── utils/              # Helpers (formatage FCFA, dates, validation)
+│   └── errors/             # Exceptions custom, error handlers
+├── data/
+│   ├── datasources/
+│   │   ├── remote/         # API Directus (http client)
+│   │   └── local/          # Isar/Hive (cache offline)
+│   ├── models/             # Data models (fromJson/toJson)
+│   └── repositories/       # Implémentations des repos
+├── domain/
+│   ├── entities/           # Domain entities
+│   ├── repositories/       # Interfaces (abstract)
+│   └── usecases/           # Cas d'utilisation
+├── presentation/
+│   ├── common/             # Widgets réutilisables
+│   ├── screens/
+│   │   ├── auth/           # Login, OTP, onboarding
+│   │   ├── home/           # Dashboard usager/artisan
+│   │   ├── search/         # Recherche artisans
+│   │   ├── request/        # Demande ouverte
+│   │   ├── booking/        # Réservation, détails
+│   │   ├── chat/           # Conversations, messages
+│   │   ├── profile/        # Profil, paramètres
+│   │   ├── artisan/        # Profil artisan (détail)
+│   │   ├── kyc/            # Soumission documents
+│   │   ├── review/         # Notation
+│   │   ├── report/         # Signalement
+│   │   └── admin/          # Dashboard admin (si in-app)
+│   └── widgets/            # Widgets spécifiques
+├── services/
+│   ├── auth_service.dart
+│   ├── notification_service.dart   # FCM
+│   ├── sync_service.dart           # Offline sync
+│   └── location_service.dart       # GPS (V2)
+└── di/                     # Dependency injection
+```
+
+---
+
+## 6. Contraintes et Exigences Non-Fonctionnelles
+
+### 6.1 Performance
+
+| Métrique | Cible |
+|---|---|
+| Temps de lancement app | < 2 secondes |
+| Temps de recherche | < 1 seconde |
+| Envoi message | < 500ms (online) |
+| Upload photo (compressée) | < 3 secondes |
+| Taille APK | < 30 MB |
+
+### 6.2 Sécurité
+
+- JWT avec expiration courte (15 min) + refresh token (7 jours)
+- HTTPS obligatoire (pas de HTTP)
+- Documents KYC : accès admin uniquement (permissions Directus)
+- Rate limiting sur OTP (max 3/heure par numéro)
+- Validation des inputs côté client ET serveur
+- Pas de stockage de données sensibles en clair côté mobile
+
+### 6.3 Compression des Fichiers
+
+| Type | Format | Taille max | Résolution |
+|---|---|---|---|
+| Photo profil | JPEG | 500 KB | 800×800 |
+| Photo KYC | JPEG | 1 MB | 1200×1600 |
+| Photo review | JPEG | 1 MB | 1200×900 |
+| Message vocal | M4A (AAC) | 2 MB | 64 kbps |
+
+### 6.4 Disponibilité
+
+- Directus : hébergé sur un VPS (ex: Hetzner, DigitalOcean) avec backups quotidiens
+- Base de données : PostgreSQL avec réplication (V2)
+- SLA cible : 99.5%
+
+### 6.5 Conformité
+
+- Données personnelles : conformité avec la loi sénégalaise sur la protection des données
+- Consentement explicite pour la collecte de données
+- Droit à la suppression des données (RGPD-like)
+- Documents KYC : retention 2 ans après suppression du compte
+
+---
+
+## 7. Critères d'Acceptation MVP
+
+### 7.1 Must Have (P0)
+
+- [ ] Inscription usager par numéro + OTP
+- [ ] Inscription artisan par numéro + OTP + onboarding 2 étapes
+- [ ] Soumission KYC (3 documents obligatoires)
+- [ ] Validation KYC par admin (dashboard Directus)
+- [ ] Recherche d'artisans par catégorie + zone
+- [ ] Création de demande ouverte
+- [ ] Réservation directe d'un artisan
+- [ ] Acceptation/refus de booking par l'artisan
+- [ ] Chat intégré (texte + audio)
+- [ ] Système de notation (étoiles + tags + photos)
+- [ ] Notifications push (événements clés)
+- [ ] Mode offline (cache + sync)
+- [ ] Signalement/litige avec médiation admin
+- [ ] Blocage utilisateur avec motif
+- [ ] Dashboard admin Directus fonctionnel
+
+### 7.2 Should Have (P1)
+
+- [ ] Badge "Vérifié+" pour artisans avec diplômes
+- [ ] Réponse de l'artisan aux avis
+- [ ] Photos dans les demandes ouvertes
+- [ ] Tri des résultats par note/prix/distance
+- [ ] Historique des conversations
+
+### 7.3 Nice to Have (P2 / V2)
+
+- [ ] Matching automatique (algo de recommandation)
+- [ ] GPS temps réel (position de l'artisan en live)
+- [ ] Système de crédits (consultation de demandes)
+- [ ] Abonnement mensuel
+- [ ] Paiement Wave/Orange Money intégré
+- [ ] Support Wolof (i18n)
+- [ ] Typing indicator dans le chat
+- [ ] Statistiques avancées (dashboard custom)
+- [ ] Expansion hors Dakar
+
+---
+
+## 8. Glossaire
+
+| Terme | Définition |
+|---|---|
+| **Usager / Client** | Personne qui cherche un artisan pour un service |
+| **Artisan** | Personne qui offre un service (plombier, électricien, etc.) |
+| **KYC** | Know Your Customer — processus de vérification d'identité |
+| **Demande ouverte** | Post public d'un usager visible par les artisans de la zone |
+| **Booking** | Réservation directe entre un usager et un artisan |
+| **Zone** | Commune ou quartier de Dakar |
+| **Badge Vérifié** | Artisan dont le KYC a été approuvé |
+| **Badge Vérifié+** | Artisan vérifié + diplômes validés + bonne réputation |
+| **Crédit** | Unité de monétisation (1 crédit = 1 demande consultée) |
+| **FCFA** | Franc CFA — devise utilisée au Sénégal |
+
+---
+
+## 9. Décisions Architecturales (ADRs)
+
+### ADR-001 : Directus comme backend
+
+**Décision :** Utiliser Directus (headless CMS open-source) comme backend.
+**Raison :** Réduit le temps de développement de 60%. API REST/GraphQL auto-générée. Dashboard admin intégré. Gestion native des rôles, fichiers, géolocalisation.
+**Alternatives rejetées :** Backend custom Node.js/Python (trop long pour le MVP), Firebase (limites sur les requêtes complexes et la géolocalisation).
+
+### ADR-002 : Flutter pour le mobile
+
+**Décision :** Application mobile cross-platform avec Flutter.
+**Raison :** Une seule codebase pour Android + iOS. Performance quasi-native. Excellent support offline. Maîtrise par l'équipe.
+**Alternatives rejetées :** React Native (équipe ne maîtrise pas), natif Android/iOS (2 codebases, trop cher).
+
+### ADR-003 : Chat avec messages vocaux
+
+**Décision :** Chat intégré avec support texte + audio (.m4a).
+**Raison :** Réduit la friction de communication, inclusif pour les langues locales, adapté au contexte sénégalais.
+**Alternatives rejetées :** WhatsApp direct (platform leakage, pas de traçabilité), appel téléphonique (pas d'historique).
+
+### ADR-004 : Cache local avec Isar/Hive
+
+**Décision :** Base de données locale Flutter pour le mode offline.
+**Raison :** Isar est rapide, léger, et bien intégré à Flutter. Permet de stocker les données essentielles et de gérer une file d'écriture offline.
+**Alternatives rejetées :** SQLite (plus lourd à gérer), pas de offline (inacceptable pour le contexte sénégalais).
+
+### ADR-005 : Monétisation différée
+
+**Décision :** MVP 100% gratuit, monétisation en Phase 2.
+**Raison :** La priorité est l'acquisition de volume et la construction de la confiance. La monétisation prématurée freinerait l'adoption.
+**Impact :** Structure de données prévue dès le départ (credit_transactions, subscriptions, app_settings) pour une transition transparente.
+
+---
+
+## 10. Risques et Mitigations
+
+| Risque | Impact | Probabilité | Mitigation |
+|---|---|---|---|
+| Faible adoption initiale (pas assez d'artisans) | Haut | Moyenne | Recrutement actif d'artisans avant lancement. Campagne terrain à Dakar. |
+| Faux documents KYC | Haut | Moyenne | Vérification manuelle attentive. Possibilité de retrait de badge. |
+| Platform leakage (usagers/artisans se passent de l'app) | Moyen | Haute | Chat intégré avec historique utile. Fidélisation par la réputation. |
+| Connexion réseau instable | Moyen | Haute | Mode offline robuste. Cache local + sync automatique. |
+| Litiges non résolus | Haut | Moyenne | Processus de médiation clair. Sanctions progressives. |
+| Scalabilité Directus | Moyen | Faible (MVP) | Directus scale bien. Migration vers architecture custom si nécessaire en V3. |
+
+---
+
+## 11. Métriques de Succès MVP
+
+| Métrique | Cible (3 mois post-lancement) |
+|---|---|
+| Artisans vérifiés actifs | 200+ |
+| Usagers inscrits | 2 000+ |
+| Bookings complétés/mois | 500+ |
+| Note moyenne des artisans | ≥ 4.0/5 |
+| Taux de rétention usagers (30j) | ≥ 30% |
+| Temps moyen de réponse à une demande | < 2 heures |
+| Taux de litiges | < 3% des bookings |
+
+---
+
+## 12. Annexes
+
+### 12.1 Communes de Dakar (référence)
+
+Almadies, Grand Dakar, Grand Yoff, Guédiawaye, Médina, Parcelles Assainies, Patte d'Oie, Plateau, Point E, Fann, HLM, Colobane, Dakar Plateau, Fann-Point E-Amitié, Gueule Tapée-Fass-Colobane, Grand Dakar, HLM Grand Yoff, Maristes, Médina, Ngor, Ouakam, Parcelles Assainies, Patte d'Oie, Plateau, Sacré-Cœur, Yoff.
+
+### 12.2 Catégories de Métiers (liste initiale)
+
+Plombier, Électricien, Maçon, Menuisier, Peintre, Serrurier, Climaticien (climatisation), Éboueur, Jardinier, Mécanicien, Technicien électroménager, Tapissier, Vitrier, Étancheur.
+
+### 12.3 Tags d'Avis (liste prédéfinie)
+
+`ponctuel`, `travail_propre`, `prix_respecté`, `communicatif`, `professionnel`, `rapide`, `materiel_de_qualite`, `a_nettoyé_apres`, `respectueux`, `disponible`
