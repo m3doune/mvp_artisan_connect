@@ -739,22 +739,16 @@ class EmptyState extends StatelessWidget {
 
 **Note on A5:** The current `profiles` schema (from `001_core_schema.sql`) does NOT have an `onboarding_completed` column. The planner must decide how to detect new users — options: check if `phone` is null (since onboarding collects phone), or add an `onboarding_completed` column to the schema.
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **How to detect new vs returning users?**
-   - What we know: `profiles` table has `phone`, `first_name`, `last_name` as NOT NULL (except `phone`). After Google OAuth, a `profiles` row is created by Nhost trigger with default values.
-   - What's unclear: Does Nhost auto-create a `profiles` row on first sign-in? If so, what are the default values for `first_name` and `last_name`? The schema says `NOT NULL` — who populates them?
-   - Recommendation: Check if `profiles` row exists with non-default values. If `first_name` is empty or matches Google display name, treat as new user. **Planner should clarify this with the Nhost setup.**
+1. **How to detect new vs returning users?** — **(RESOLVED by Plan 02 Task 1: `User.hasCompletedOnboarding`)**
+   - Decision: Check if `phone != null && firstName != null && lastName != null`. After Google OAuth, Nhost creates a `profiles` row with empty/null fields. The `User` entity has a computed `hasCompletedOnboarding` getter that returns true only when all three are non-null. GoRouter redirect (Plan 02 Task 4) uses this to route new users to `/onboarding` and returning users to `/home`.
 
-2. **Where to store Nhost subdomain/region and Google client IDs?**
-   - What we know: These are secrets/config values needed at runtime.
-   - What's unclear: Should they use `flutter_dotenv` (`.env` file), `--dart-define` build flags, or be hardcoded for MVP?
-   - Recommendation: Use `--dart-define` for MVP (no file to manage, works with CI). Planner should document the exact build command.
+2. **Where to store Nhost subdomain/region and Google client IDs?** — **(RESOLVED by Plan 01 Task 2: `--dart-define`)**
+   - Decision: Use `String.fromEnvironment('NHOST_SUBDOMAIN')` and `String.fromEnvironment('GOOGLE_WEB_CLIENT_ID')` in main.dart. No `.env` file needed. Build command: `flutter run --dart-define=NHOST_SUBDOMAIN=xxx --dart-define=GOOGLE_WEB_CLIENT_ID=xxx.apps.googleusercontent.com`.
 
-3. **Should FCM permission be requested immediately after sign-in or deferred?**
-   - What we know: D-03 says "token captured after successful Google auth, before onboarding flow."
-   - What's unclear: Requesting notification permission immediately after sign-in may feel aggressive to the user.
-   - Recommendation: Request permission silently (get token without showing dialog on Android), then show the system permission dialog during onboarding with context ("ArtisanConnect will send you notifications about bookings").
+3. **Should FCM permission be requested immediately after sign-in or deferred?** — **(RESOLVED by Plan 02 Task 4: called in `authNotifierProvider.signInWithGoogle()`)**
+   - Decision: `NotificationService.initialize()` is called inside `AuthNotifier.signInWithGoogle()` after successful Google auth but before GoRouter redirect completes (per D-03). This ensures the token is captured before onboarding. The system permission dialog appears during the auth flow, not on splash.
 
 ## Environment Availability
 

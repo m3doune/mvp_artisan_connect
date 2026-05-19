@@ -6,7 +6,11 @@ enum UserRole {
   /// Parse from JSON string (lowercase). Defaults to customer on unknown values.
   static UserRole fromJson(String? value) {
     if (value == null) return customer;
-    return UserRole.values.byName(value);
+    try {
+      return UserRole.values.byName(value);
+    } catch (_) {
+      return customer;
+    }
   }
 
   /// Serialize to JSON string (lowercase).

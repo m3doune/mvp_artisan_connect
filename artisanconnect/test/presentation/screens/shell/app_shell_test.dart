@@ -3,13 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:artisanconnect/core/constants/app_colors.dart';
 import 'package:artisanconnect/core/constants/app_strings.dart';
-import 'package:artisanconnect/presentation/screens/shell/app_shell.dart';
 
 void main() {
   group('AppShell BottomNavigationBar', () {
-    // Helper: extract the BottomNavigationBar from AppShell by
-    // providing a minimal fake navigationShell that captures the widget.
-    BottomNavigationBar _extractNavBar(WidgetTester tester) {
+    BottomNavigationBar extractNavBar(WidgetTester tester) {
       return tester
           .widget<BottomNavigationBar>(find.byType(BottomNavigationBar));
     }
@@ -22,7 +19,7 @@ void main() {
       );
 
       expect(find.byType(BottomNavigationBar), findsOneWidget);
-      expect(_extractNavBar(tester).items.length, 4);
+      expect(extractNavBar(tester).items.length, 4);
     });
 
     testWidgets('BottomNavigationBar items have correct French labels',
@@ -47,7 +44,7 @@ void main() {
         ),
       );
 
-      expect(_extractNavBar(tester).selectedItemColor, AppColors.primary);
+      expect(extractNavBar(tester).selectedItemColor, AppColors.primary);
     });
 
     testWidgets('Inactive tabs use AppColors.inkMuted for unselectedItemColor',
@@ -58,7 +55,7 @@ void main() {
         ),
       );
 
-      expect(_extractNavBar(tester).unselectedItemColor, AppColors.inkMuted);
+      expect(extractNavBar(tester).unselectedItemColor, AppColors.inkMuted);
     });
 
     testWidgets('BottomNavigationBar type is fixed', (tester) async {
@@ -69,7 +66,7 @@ void main() {
       );
 
       expect(
-        _extractNavBar(tester).type,
+        extractNavBar(tester).type,
         BottomNavigationBarType.fixed,
       );
     });
