@@ -713,7 +713,7 @@ packages:
     source: hosted
     version: "0.17.6"
   nhost_auth_dart:
-    dependency: transitive
+    dependency: "direct dev"
     description:
       name: nhost_auth_dart
       sha256: "8692cd20d62e17ce356b052aafcc728394bd1632c925ed714727f11ec31dfe07"
