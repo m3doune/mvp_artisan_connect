@@ -22,6 +22,13 @@
 
 **Depends on:** None (first phase)
 
+**Plans:** 3 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Flutter project setup, dependencies, theme integration, core utilities
+- [ ] 01-02-PLAN.md — Auth system: Google OAuth, Riverpod providers, GoRouter routing, FCM token
+- [ ] 01-03-PLAN.md — App shell: sign-in, onboarding, 4-tab bottom nav, empty states
+
 ---
 
 ## Phase 2: Artisan Profile + KYC + Admin Review
@@ -144,7 +151,7 @@
 
 | Phase | Name | Requirements | Key Deliverable |
 |-------|------|--------------|-----------------|
-| 1 | Project Setup + Auth + Shell | 12 | Google login, onboarding, app shell |
+| 1 | Project Setup + Auth + Shell | 12 | Google login, onboarding, app shell | 3 |
 | 2 | Artisan Profile + KYC | 16 | KYC submission + admin review flow |
 | 3 | Search & Discovery | 9 | Artisan search with filters + relevance |
 | 4 | Open Requests + Bookings | 15 | Request posting + booking state machine |
