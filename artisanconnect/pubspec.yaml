@@ -38,6 +38,7 @@ dependencies:
   nhost_flutter_auth: ^4.2.1
   nhost_sdk: ^5.8.0
   nhost_flutter_graphql: ^3.1.2
+  nhost_storage_dart: ^2.2.0
   google_sign_in: ^7.2.0
   firebase_core: ^4.9.0
   firebase_messaging: ^16.2.2

@@ -905,7 +905,7 @@ packages:
     source: hosted
     version: "5.8.0"
   nhost_storage_dart:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: nhost_storage_dart
       sha256: e98ae58cb06f6269b3d4c6646301096c6590302a12ff9e8d751738cf9b56fc00
