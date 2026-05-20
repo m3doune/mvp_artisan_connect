@@ -7,6 +7,7 @@ class AppColors {
 
   // Canvas
   static const canvas = Color(0xFF1A1A1A);
+  static const surface = Color(0xFF131313);
   static const surface1 = Color(0xFF242424);
   static const surface2 = Color(0xFF2E2E2E);
   static const border = Color(0xFF3A3A3A);
@@ -22,6 +23,7 @@ class AppColors {
   static const primaryHover = Color(0xFF00B504);
   static const primary10 = Color(0x1A00C805);
   static const primary20 = Color(0x3300C805);
+  static const primaryContainer = primary;
 
   // Semantic
   static const danger = Color(0xFFFF5000);

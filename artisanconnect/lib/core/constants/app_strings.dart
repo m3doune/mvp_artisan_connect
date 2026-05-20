@@ -8,6 +8,9 @@ class AppStrings {
   // Sign-in
   static const signInTitle = 'Trouvez un artisan vérifié à Dakar';
   static const signInButton = 'Continuer avec Google';
+  static const signInTagline = 'Le savoir-faire à portée de main.';
+  static const signInFooterPrefix = 'Pas encore de compte ? ';
+  static const signInFooterLink = "S'inscrire";
 
   // Onboarding
   static const onboardingTitle = 'Bienvenue';
