@@ -25,9 +25,9 @@
 **Plans:** 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Flutter project setup, dependencies, theme integration, core utilities
-- [ ] 01-02-PLAN.md — Auth system: Google OAuth, Riverpod providers, GoRouter routing, FCM token
-- [ ] 01-03-PLAN.md — App shell: sign-in, onboarding, 4-tab bottom nav, empty states
+- [x] 01-01-PLAN.md — Flutter project setup, dependencies, theme integration, core utilities
+- [x] 01-02-PLAN.md — Auth system: Google OAuth, Riverpod providers, GoRouter routing, FCM token
+- [x] 01-03-PLAN.md — App shell: sign-in, onboarding, 4-tab bottom nav, empty states
 
 ---
 
