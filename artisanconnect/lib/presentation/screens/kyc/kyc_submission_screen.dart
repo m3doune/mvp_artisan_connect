@@ -14,13 +14,20 @@ import '../../widgets/kyc/photo_upload_area.dart';
 import '../../widgets/primary_button.dart';
 import 'kyc_step_indicator.dart';
 
+import 'kyc_status_screen.dart';
+
 /// KYC submission screen — 3-step photo upload + optional diplomas.
 ///
 /// Guides the artisan through uploading 3 required photos (ID, professional
 /// card, selfie) and optional diploma photos. All photos are compressed
 /// client-side and stored in memory until submit.
 class KycSubmissionScreen extends ConsumerStatefulWidget {
-  const KycSubmissionScreen({super.key});
+  final String artisanId;
+
+  const KycSubmissionScreen({
+    super.key,
+    required this.artisanId,
+  });
 
   @override
   ConsumerState<KycSubmissionScreen> createState() =>
@@ -142,32 +149,27 @@ class _KycSubmissionScreenState extends ConsumerState<KycSubmissionScreen> {
 
       // For MVP: use userId as artisanId (artisan profile created in Plan 01).
       await repository.submitKyc(
-        artisanId: userId,
-        idPhotoKey: 'kyc/$userId/id_photo.jpg',
-        professionalCardKey: 'kyc/$userId/professional_card.jpg',
-        selfieKey: 'kyc/$userId/selfie.jpg',
+        artisanId: widget.artisanId,
+        idPhotoKey: 'kyc/${widget.artisanId}/id_photo.jpg',
+        professionalCardKey: 'kyc/${widget.artisanId}/professional_card.jpg',
+        selfieKey: 'kyc/${widget.artisanId}/selfie.jpg',
         diplomaPhotosKeys: _diplomaPhotosBytes.isNotEmpty
             ? _diplomaPhotosBytes
                 .asMap()
                 .entries
-                .map((e) => 'kyc/$userId/diploma_${e.key}.jpg')
+                .map((e) => 'kyc/${widget.artisanId}/diploma_${e.key}.jpg')
                 .toList()
             : null,
       );
 
       if (!mounted) return;
 
-      // Navigate to KYC status screen (Plan 03).
-      // For now, show success snackbar — navigation wired when status screen exists.
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Documents envoyés avec succès'),
-          backgroundColor: AppColors.primary,
+      // Navigate to KYC status screen.
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => KycStatusScreen(artisanId: widget.artisanId),
         ),
       );
-
-      // Pop back to profile for now (status screen created in Plan 03).
-      Navigator.of(context).pop();
     } on AppException catch (e) {
       if (!mounted) return;
       setState(() {
