@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: complete
-last_updated: "2026-05-20T22:09:40.441Z"
+last_updated: "2026-05-20T23:00:00.000Z"
 progress:
   total_phases: 7
-  completed_phases: 1
-  total_plans: 6
-  completed_plans: 5
-  percent: 83
+  completed_phases: 2
+  total_plans: 9
+  completed_plans: 8
+  percent: 89
 ---
 
 # STATE.md
@@ -19,7 +19,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-19)
 
 **Core value:** Trust in the informal home-services market — verified artisans, transparent pricing, and community ratings so customers can book with confidence.
-**Current focus:** Phase 02 — artisan-profile-kyc
+**Current focus:** Phase 03 — search-discovery
 
 ## Workflow State
 
@@ -33,7 +33,7 @@ See: .planning/PROJECT.md (updated 2026-05-19)
 | Phase | Status | Plans | Progress |
 |-------|--------|-------|----------|
 | 1 | ✓ | 3/3 | 100% |
-| 2 | ○ | 0/0 | 0% |
+| 2 | ✓ | 3/3 | 100% |
 | 3 | ○ | 0/0 | 0% |
 | 4 | ○ | 0/0 | 0% |
 | 5 | ○ | 0/0 | 0% |
@@ -42,26 +42,24 @@ See: .planning/PROJECT.md (updated 2026-05-19)
 
 ## Completed Phase
 
-**Phase 1: Project Setup + Auth + Shell** ✓
+**Phase 2: Artisan Profile + KYC** ✓
 
-- Status: Complete — all 3 plans verified, 39 tests passing
-- Requirements: AUTH-01, AUTH-02, AUTH-03, AUTH-04, NOTF-08, UI-01, UI-02, UI-03, UI-04, UI-11, UI-12, UI-13
-- Verification: 10/10 must-haves verified (see 01-VERIFICATION.md)
+- Status: Complete — all 3 plans executed (02-01→02-02→02-03)
+- Requirements: AUTH-05, PROF-01, PROF-02, PROF-03, PROF-04, PROF-05, KYC-01, KYC-02, KYC-03, KYC-04, KYC-05, KYC-06, NOTF-04, ADMIN-01, ADMIN-02, ADMIN-05
 - Key outcomes:
-  1. Flutter project compiles cleanly with dark theme, Inter font, kelly green #00C805
-  2. Google OAuth via Nhost ID token exchange fully wired
-  3. GoRouter auth-guarded navigation: splash → sign-in → onboarding → home
-  4. FCM token captured after auth and stored in Nhost profiles
-  5. 4-tab app shell (Home, Activity, Messages, Profile) with empty states
-  6. Haptic feedback with accessibility support
+  1. Artisan profile activation flow with bio, experience, categories, zones, fee, payment methods
+  2. KYC document submission with 3-step photo upload (ID, professional card, selfie)
+  3. KYC status screen with 3 visual states (pending/approved/rejected) and real-time GraphQL subscription
+  4. FCM notification handling for KYC results (foreground messages, notification taps)
+  5. Navigation wired: profile → KYC submission → KYC status → home/resubmit
 
 ## Last Session
 
-**2026-05-19:** Phase 1 executed — 3 plans completed sequentially (01-01→01-02→01-03). 39 tests passing. Post-wave test fixes applied (unused import, widget_test import, variable naming). Verification passed 10/10.
+**2026-05-20:** Phase 2 executed — 3 plans completed sequentially (02-01→02-02→02-03). KYC status screen, GraphQL subscription, FCM handling, and navigation all wired. flutter analyze passes with no errors.
 
 ## Next Step
 
-`/gsd-execute-phase 2` — begin Phase 2 execution
+`/gsd-execute-phase 3` — begin Phase 3 execution
 
 ---
-*Last updated: 2026-05-19 after Phase 1 completion*
+*Last updated: 2026-05-20 after Phase 2 completion*

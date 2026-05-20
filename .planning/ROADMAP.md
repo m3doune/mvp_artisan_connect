@@ -46,6 +46,11 @@ Plans:
 
 **Depends on:** Phase 1 (auth + profile screen)
 
+Plans:
+- [x] 02-01-PLAN.md — Artisan profile activation: domain entities, data layer, Riverpod providers, profile edit screen
+- [x] 02-02-PLAN.md — KYC submission: image compression, Nhost Storage datasource, 3-step photo upload screen
+- [x] 02-03-PLAN.md — KYC status screen, GraphQL subscription, FCM notification handling, navigation wiring
+
 ---
 
 ## Phase 3: Search & Discovery
