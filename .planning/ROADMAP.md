@@ -69,6 +69,14 @@ Plans:
 
 **Depends on:** Phase 2 (artisan profiles must exist to search)
 
+**Plans:** 4 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Static data layer, GPS zone detection, search domain + GraphQL datasource, relevance scoring
+- [ ] 03-02-PLAN.md — Home screen: zone selector, category grid, popular artisans, GoRouter navigation
+- [ ] 03-03-PLAN.md — Search results: filter chips, paginated list, pull-to-refresh, 1h cache
+- [ ] 03-04-PLAN.md — Artisan detail: full profile, reviews, sticky bottom bar with "Réserver"
+
 ---
 
 ## Phase 4: Open Requests + Direct Bookings
