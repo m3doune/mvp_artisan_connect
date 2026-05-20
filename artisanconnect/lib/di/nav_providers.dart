@@ -10,6 +10,7 @@ import '../presentation/screens/shell/home_screen.dart';
 import '../presentation/screens/shell/activity_screen.dart';
 import '../presentation/screens/shell/messages_screen.dart';
 import '../presentation/screens/shell/profile_screen.dart';
+import '../services/notification_service.dart';
 import 'auth_providers.dart';
 import 'providers.dart';
 
@@ -19,6 +20,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   final profileState = ref.watch(profileStateProvider);
 
   return GoRouter(
+    navigatorKey: navigatorKey,
     initialLocation: '/splash',
     refreshListenable: _RouterRefreshNotifier(ref),
     redirect: (context, state) {

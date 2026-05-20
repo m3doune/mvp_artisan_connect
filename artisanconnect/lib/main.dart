@@ -7,6 +7,7 @@ import 'package:nhost_flutter_auth/nhost_flutter_auth.dart';
 import 'app.dart';
 import 'di/providers.dart';
 import 'firebase_options.dart';
+import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
