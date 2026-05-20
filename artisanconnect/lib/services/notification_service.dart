@@ -148,12 +148,10 @@ class NotificationService {
     final context = navigatorKey.currentContext;
     if (context == null) return;
 
-    // Navigate to KYC status screen.
-    // Uses pushAndRemoveUntil to clear the navigation stack.
+    // Navigate to KYC status screen using path parameter.
     Navigator.of(context).pushNamedAndRemoveUntil(
-      '/kyc-status',
+      '/kyc-status/$artisanId',
       (route) => false,
-      arguments: artisanId,
     );
   }
 

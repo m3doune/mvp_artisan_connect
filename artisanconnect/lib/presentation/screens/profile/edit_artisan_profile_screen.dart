@@ -15,6 +15,7 @@ import '../../widgets/profile/category_chip_selector.dart';
 import '../../widgets/profile/zone_multi_select.dart';
 import '../../widgets/profile/payment_method_checkboxes.dart';
 import '../../widgets/profile/profile_photo_upload.dart';
+import '../kyc/kyc_submission_screen.dart';
 
 /// Profile edit screen — "Devenir Artisan".
 ///
@@ -119,7 +120,14 @@ class _EditArtisanProfileScreenState
             backgroundColor: AppColors.primary,
           ),
         );
-        // TODO: Navigate to KYC submission screen (Plan 02)
+        // Navigate to KYC submission screen.
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => KycSubmissionScreen(
+              artisanId: placeholderUserId,
+            ),
+          ),
+        );
       }
     } on ValidationException catch (e) {
       if (mounted) {

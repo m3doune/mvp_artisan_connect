@@ -10,6 +10,7 @@ import '../presentation/screens/shell/home_screen.dart';
 import '../presentation/screens/shell/activity_screen.dart';
 import '../presentation/screens/shell/messages_screen.dart';
 import '../presentation/screens/shell/profile_screen.dart';
+import '../presentation/screens/kyc/kyc_status_screen.dart';
 import '../services/notification_service.dart';
 import 'auth_providers.dart';
 import 'providers.dart';
@@ -80,11 +81,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [GoRoute(path: '/messages', builder: (_, __) => const MessagesScreen())],
           ),
-          StatefulShellBranch(
-            routes: [GoRoute(path: '/profile', builder: (_, __) => const ProfileScreen())],
-          ),
-        ],
+      StatefulShellBranch(
+        routes: [GoRoute(path: '/profile', builder: (_, __) => const ProfileScreen())],
       ),
+    ],
+  ),
+  // KYC status route (accessible from notifications and navigation).
+  GoRoute(
+    path: '/kyc-status/:artisanId',
+    builder: (context, state) {
+      final artisanId = state.pathParameters['artisanId']!;
+      return KycStatusScreen(artisanId: artisanId);
+    },
+  ),
     ],
   );
 });
