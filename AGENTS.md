@@ -31,6 +31,54 @@ Do not attempt to run `flutter build` or `flutter test`.
 | `migrations/001_core_schema.sql` | Complete Postgres schema with triggers and functions |
 | `migrations/002_seed_data.sql` | Seed: 13 categories, skills, 20 Dakar zones, app settings |
 
+## Stitch — UI Screen Generation
+
+**Project:** `projects/18396536918942162697` (ArtisanConnect)
+
+Each phase that creates screens has a `STITCH-SCREENS.md` file in its phase directory with ready-to-use prompts.
+
+### Workflow (before implementing any screen in Flutter)
+
+1. **Read the phase's `STITCH-SCREENS.md`** — `.planning/phases/NN-{phase-name}/STITCH-SCREENS.md`
+2. **Generate each screen** via Stitch MCP:
+   ```
+   stitch_generate_screen_from_text(
+     projectId="18396536918942162697",
+     prompt="<prompt from STITCH-SCREENS.md>",
+     deviceType="MOBILE"
+   )
+   ```
+3. **Handle timeouts:** Stitch generation can take several minutes and may return a timeout error even though processing continues. If a timeout occurs:
+   - **Do NOT retry** the generation call
+   - Poll with `stitch_list_screens(projectId="18396536918942162697")` every 30 seconds (up to 10 attempts)
+   - Once the screen appears in the list, retrieve it with `stitch_get_screen` to verify it rendered correctly
+   - Only proceed to the next screen or to Flutter implementation after confirming the screen is ready
+4. **Review generated screens** in Stitch UI — iterate with variants if needed
+5. **Use approved designs** as visual reference when writing Flutter widgets
+6. **Match DESIGN.md tokens exactly** — colors, spacing, typography, radius
+
+### Phase Screen Inventory
+
+| Phase | Screens | File |
+|-------|---------|------|
+| 1 | ✅ Built in Flutter (8 screens) | N/A |
+| 2 | 3 (Profile Edit, KYC Submission, KYC Status) | `02-artisan-profile-kyc/STITCH-SCREENS.md` |
+| 3 | 3 (Home, Search Results, Artisan Detail) | `03-search-discovery/STITCH-SCREENS.md` |
+| 4 | 6 (Open Request ×2, Booking ×2, Booking List, Artisan Dashboard) | `04-open-requests-bookings/STITCH-SCREENS.md` |
+| 5 | 4 (Chat List, Chat Screen, Voice Call, Online Dashboard) | `05-chat-calls/STITCH-SCREENS.md` |
+| 6 | 4 (Review Creation, Review Display, Profile with Reviews, Offline Indicator) | `06-reviews-offline/STITCH-SCREENS.md` |
+| 7 | 4 (Dispute Report, Dispute Detail, Block Confirmation, Blocked List) | `07-disputes-safety/STITCH-SCREENS.md` |
+
+**Total: 24 screen prompts** across 6 phases.
+
+### Rules
+
+- **MUST generate Stitch screens before writing Flutter UI code** for any new screen
+- **MUST use the exact prompts** in `STITCH-SCREENS.md` — they encode DESIGN.md tokens
+- **MUST review generated screens** in Stitch UI before implementation
+- **NEVER skip Stitch** and write Flutter UI from memory or imagination
+- **NEVER deviate from DESIGN.md tokens** — use `theme.dart` as source of truth
+
 ## Business Rules an Agent Must Know
 
 - **Dual-role:** Every user is `customer` by default; can also be `artisan` simultaneously
@@ -64,6 +112,7 @@ lib/ → core/ | data/ (datasources, models, repos) | domain/ (entities, repos, 
 
 ## When Implementing
 
+- **FIRST:** Read the phase's `STITCH-SCREENS.md` and generate screens via Stitch MCP (see Stitch section above)
 - Read `PRD.md` section 2.5 for the exact Flutter project structure to create
 - Use `theme.dart` tokens directly — they are the source of truth for colors/spacing/typography
 - Match `migrations/001_core_schema.sql` table names and column names exactly
