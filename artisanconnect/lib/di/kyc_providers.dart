@@ -4,6 +4,7 @@ import '../../data/datasources/remote/graphql/kyc_graphql_datasource.dart';
 import '../../data/repositories/kyc_repository_impl.dart';
 import '../../domain/repositories/kyc_repository.dart';
 import 'providers.dart';
+import 'storage_providers.dart';
 
 /// KYC GraphQL datasource provider.
 final kycGraphqlDatasourceProvider = Provider<KycGraphqlDatasource>((ref) {
@@ -11,8 +12,12 @@ final kycGraphqlDatasourceProvider = Provider<KycGraphqlDatasource>((ref) {
   return KycGraphqlDatasource(nhost);
 });
 
-/// KYC repository provider — wires datasource to implementation.
+/// KYC repository provider — wires both GraphQL and Storage datasources.
 final kycRepositoryProvider = Provider<KycRepository>((ref) {
-  final datasource = ref.watch(kycGraphqlDatasourceProvider);
-  return KycRepositoryImpl(datasource: datasource);
+  final graphqlDatasource = ref.watch(kycGraphqlDatasourceProvider);
+  final storageDatasource = ref.watch(nhostStorageProvider);
+  return KycRepositoryImpl(
+    graphqlDatasource: graphqlDatasource,
+    storageDatasource: storageDatasource,
+  );
 });

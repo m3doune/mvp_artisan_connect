@@ -1,18 +1,25 @@
+import 'dart:typed_data';
+
 import '../../domain/entities/kyc_document.dart';
 import '../../domain/repositories/kyc_repository.dart';
 import '../../core/errors/app_exception.dart';
 import '../datasources/remote/graphql/kyc_graphql_datasource.dart';
+import '../datasources/remote/storage/nhost_storage_datasource.dart';
 
-/// Implementation of KycRepository using GraphQL datasource.
+/// Implementation of KycRepository using GraphQL + Storage datasources.
 class KycRepositoryImpl implements KycRepository {
-  final KycGraphqlDatasource _datasource;
+  final KycGraphqlDatasource _graphqlDatasource;
+  final NhostStorageDatasource _storageDatasource;
 
-  KycRepositoryImpl({required KycGraphqlDatasource datasource})
-      : _datasource = datasource;
+  KycRepositoryImpl({
+    required KycGraphqlDatasource graphqlDatasource,
+    required NhostStorageDatasource storageDatasource,
+  })  : _graphqlDatasource = graphqlDatasource,
+        _storageDatasource = storageDatasource;
 
   @override
   Future<KycDocument?> getCurrentKyc(String artisanId) async {
-    final model = await _datasource.getCurrentKyc(artisanId);
+    final model = await _graphqlDatasource.getCurrentKyc(artisanId);
     return model?.toDomain();
   }
 
@@ -30,7 +37,7 @@ class KycRepositoryImpl implements KycRepository {
       selfieKey: selfieKey,
     );
 
-    final model = await _datasource.submitKyc(
+    final model = await _graphqlDatasource.submitKyc(
       artisanId: artisanId,
       idPhotoKey: idPhotoKey,
       professionalCardKey: professionalCardKey,
@@ -38,6 +45,50 @@ class KycRepositoryImpl implements KycRepository {
       diplomaPhotosKeys: diplomaPhotosKeys,
     );
     return model.toDomain();
+  }
+
+  /// Submit KYC with raw photo bytes — uploads all photos then creates record.
+  Future<KycDocument> submitKycWithPhotos({
+    required String artisanId,
+    required String userId,
+    required Uint8List idPhotoBytes,
+    required Uint8List professionalCardBytes,
+    required Uint8List selfieBytes,
+    List<Uint8List>? diplomaPhotosBytes,
+  }) async {
+    // Upload all photos to Nhost Storage in parallel.
+    final results = await Future.wait([
+      _storageDatasource.uploadKycIdPhoto(bytes: idPhotoBytes, userId: userId),
+      _storageDatasource.uploadKycProfessionalCard(
+        bytes: professionalCardBytes,
+        userId: userId,
+      ),
+      _storageDatasource.uploadKycSelfie(bytes: selfieBytes, userId: userId),
+      ...?diplomaPhotosBytes?.asMap().entries.map(
+        (e) => _storageDatasource.uploadKycDiploma(
+          bytes: e.value,
+          userId: userId,
+          index: e.key,
+        ),
+      ),
+    ]);
+
+    // Extract storage keys.
+    final idPhotoKey = results[0].storageKey;
+    final professionalCardKey = results[1].storageKey;
+    final selfieKey = results[2].storageKey;
+    final diplomaKeys = diplomaPhotosBytes != null
+        ? results.sublist(3).map((r) => r.storageKey).toList()
+        : <String>[];
+
+    // Submit KYC via GraphQL with storage keys.
+    return submitKyc(
+      artisanId: artisanId,
+      idPhotoKey: idPhotoKey,
+      professionalCardKey: professionalCardKey,
+      selfieKey: selfieKey,
+      diplomaPhotosKeys: diplomaKeys,
+    );
   }
 
   @override
@@ -54,7 +105,7 @@ class KycRepositoryImpl implements KycRepository {
       selfieKey: selfieKey,
     );
 
-    final model = await _datasource.resubmitKyc(
+    final model = await _graphqlDatasource.resubmitKyc(
       kycId: kycId,
       idPhotoKey: idPhotoKey,
       professionalCardKey: professionalCardKey,
@@ -70,7 +121,7 @@ class KycRepositoryImpl implements KycRepository {
     required KycStatus status,
     String? rejectionReason,
   }) async {
-    await _datasource.updateKycStatus(
+    await _graphqlDatasource.updateKycStatus(
       kycId: kycId,
       status: _statusToString(status),
       rejectionReason: rejectionReason,
