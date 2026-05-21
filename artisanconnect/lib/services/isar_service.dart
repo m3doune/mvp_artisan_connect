@@ -1,44 +1,24 @@
 import 'package:isar/isar.dart';
-
-// Required for Isar code generation — run `dart run build_runner build`
-// after modifying @collection classes.
-// part 'isar_service.g.dart';
-
-/// Cached category for offline search (Phase 3+).
-@collection
-class CachedCategory {
-  Id id = Isar.autoIncrement;
-  late String name;
-  late String slug;
-  late String icon;
-}
-
-/// Cached zone for offline location selection (Phase 3+).
-@collection
-class CachedZone {
-  Id id = Isar.autoIncrement;
-  late String name;
-  late String type; // 'commune' or 'quartier'
-}
+import 'package:path_provider/path_provider.dart';
 
 /// Isar database service for local cache.
-/// Initializes asynchronously after runApp (non-blocking).
+///
+/// NOTE: Isar code generation is currently blocked by SDK compatibility
+/// (`isar_generator` conflicts with `build_runner ^2.15.0`). Until that is
+/// resolved, the in-memory cache in StaticDataRepositoryImpl uses SeedData.
+/// Once isar_generator is compatible, uncomment the Isar.open call.
 class IsarService {
   Isar? _isar;
   bool _initialized = false;
 
-  /// Initialize Isar with category and zone schemas.
-  /// Called in background after runApp — does not block startup.
-  ///
-  /// Stub for Phase 1: actual Isar operations deferred to Phase 3.
-  /// To enable: run `dart run build_runner build` and uncomment the
-  /// `Isar.open` call below.
+  /// Initialize Isar database.
+  /// Schema registration deferred until isar_generator is available.
   Future<void> initialize() async {
     if (_initialized) return;
-    // TODO(Phase 3): Uncomment after running `dart run build_runner build`:
+    // TODO: Uncomment when isar_generator is compatible with build_runner:
     // final dir = await getApplicationDocumentsDirectory();
     // _isar = await Isar.open(
-    //   [CachedCategorySchema, CachedZoneSchema],
+    //   [IsarZoneSchema, IsarCategorySchema],
     //   directory: dir.path,
     //   name: 'artisanconnect',
     // );

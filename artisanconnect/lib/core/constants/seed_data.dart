@@ -1,0 +1,261 @@
+/// Static seed data matching migrations/002_seed_data.sql exactly.
+///
+/// Used for offline-first static data: categories and zones are seeded
+/// into Isar on first app launch via StaticDataRepository.seedIfEmpty().
+///
+/// IMPORTANT: Keep in sync with migrations/002_seed_data.sql.
+class SeedData {
+  SeedData._();
+
+  /// 13 categories matching migrations/002_seed_data.sql.
+  static const List<Map<String, dynamic>> categories = [
+    {
+      'id': '', // will be assigned by DB/Isar
+      'name': 'Plombier',
+      'slug': 'plombier',
+      'icon': 'plumbing',
+      'description': 'Installation et réparation de plomberie',
+      'sortOrder': 1,
+    },
+    {
+      'id': '',
+      'name': 'Électricien',
+      'slug': 'electricien',
+      'icon': 'electrical',
+      'description': 'Travaux électriques et installations',
+      'sortOrder': 2,
+    },
+    {
+      'id': '',
+      'name': 'Maçon',
+      'slug': 'macon',
+      'icon': 'construction',
+      'description': 'Maçonnerie, construction, rénovation',
+      'sortOrder': 3,
+    },
+    {
+      'id': '',
+      'name': 'Menuisier',
+      'slug': 'menuisier',
+      'icon': 'carpentry',
+      'description': 'Travaux de menuiserie bois et aluminium',
+      'sortOrder': 4,
+    },
+    {
+      'id': '',
+      'name': 'Peintre',
+      'slug': 'peintre',
+      'icon': 'paint',
+      'description': 'Peinture intérieure et extérieure',
+      'sortOrder': 5,
+    },
+    {
+      'id': '',
+      'name': 'Serrurier',
+      'slug': 'serrurier',
+      'icon': 'lock',
+      'description': 'Serrurerie, ouverture de portes',
+      'sortOrder': 6,
+    },
+    {
+      'id': '',
+      'name': 'Climaticien',
+      'slug': 'climaticien',
+      'icon': 'ac_unit',
+      'description': 'Installation et maintenance de climatisation',
+      'sortOrder': 7,
+    },
+    {
+      'id': '',
+      'name': 'Jardinier',
+      'slug': 'jardinier',
+      'icon': 'yard',
+      'description': 'Entretien de jardins et espaces verts',
+      'sortOrder': 8,
+    },
+    {
+      'id': '',
+      'name': 'Mécanicien',
+      'slug': 'mecanicien',
+      'icon': 'build',
+      'description': 'Réparation mécanique automobile',
+      'sortOrder': 9,
+    },
+    {
+      'id': '',
+      'name': 'Technicien électroménager',
+      'slug': 'technicien_electromenager',
+      'icon': 'home_repair_service',
+      'description': 'Réparation appareils électroménagers',
+      'sortOrder': 10,
+    },
+    {
+      'id': '',
+      'name': 'Tapissier',
+      'slug': 'tapissier',
+      'icon': 'chair',
+      'description': 'Tapisserie, ameublement, rénovation',
+      'sortOrder': 11,
+    },
+    {
+      'id': '',
+      'name': 'Vitrier',
+      'slug': 'vitrier',
+      'icon': 'blur_on',
+      'description': 'Installation et remplacement de vitres',
+      'sortOrder': 12,
+    },
+    {
+      'id': '',
+      'name': 'Étancheur',
+      'slug': 'etancheur',
+      'icon': 'water',
+      'description': 'Étanchéité toitures et terrasses',
+      'sortOrder': 13,
+    },
+  ];
+
+  /// 20 Dakar zones matching migrations/002_seed_data.sql.
+  static const List<Map<String, dynamic>> zones = [
+    {
+      'id': '',
+      'name': 'Plateau',
+      'type': 'commune',
+      'latitude': 14.6928,
+      'longitude': -17.4441,
+    },
+    {
+      'id': '',
+      'name': 'Médina',
+      'type': 'commune',
+      'latitude': 14.6810,
+      'longitude': -17.4530,
+    },
+    {
+      'id': '',
+      'name': 'Fann',
+      'type': 'commune',
+      'latitude': 14.7020,
+      'longitude': -17.4630,
+    },
+    {
+      'id': '',
+      'name': 'Point E',
+      'type': 'commune',
+      'latitude': 14.7100,
+      'longitude': -17.4560,
+    },
+    {
+      'id': '',
+      'name': 'Almadies',
+      'type': 'commune',
+      'latitude': 14.7350,
+      'longitude': -17.5100,
+    },
+    {
+      'id': '',
+      'name': 'Ngor',
+      'type': 'commune',
+      'latitude': 14.7500,
+      'longitude': -17.5050,
+    },
+    {
+      'id': '',
+      'name': 'Ouakam',
+      'type': 'commune',
+      'latitude': 14.7400,
+      'longitude': -17.4900,
+    },
+    {
+      'id': '',
+      'name': 'Sacré-Cœur',
+      'type': 'commune',
+      'latitude': 14.7200,
+      'longitude': -17.4600,
+    },
+    {
+      'id': '',
+      'name': 'Mermoz',
+      'type': 'commune',
+      'latitude': 14.7250,
+      'longitude': -17.4550,
+    },
+    {
+      'id': '',
+      'name': 'Grand Dakar',
+      'type': 'commune',
+      'latitude': 14.7000,
+      'longitude': -17.4400,
+    },
+    {
+      'id': '',
+      'name': 'Grand Yoff',
+      'type': 'commune',
+      'latitude': 14.7500,
+      'longitude': -17.4600,
+    },
+    {
+      'id': '',
+      'name': 'HLM',
+      'type': 'commune',
+      'latitude': 14.7100,
+      'longitude': -17.4350,
+    },
+    {
+      'id': '',
+      'name': 'Parcelles Assainies',
+      'type': 'commune',
+      'latitude': 14.7600,
+      'longitude': -17.4200,
+    },
+    {
+      'id': '',
+      'name': 'Guédiawaye',
+      'type': 'commune',
+      'latitude': 14.7700,
+      'longitude': -17.4000,
+    },
+    {
+      'id': '',
+      'name': "Patte d'Oie",
+      'type': 'commune',
+      'latitude': 14.6750,
+      'longitude': -17.4500,
+    },
+    {
+      'id': '',
+      'name': 'Colobane',
+      'type': 'commune',
+      'latitude': 14.6850,
+      'longitude': -17.4450,
+    },
+    {
+      'id': '',
+      'name': 'Yoff',
+      'type': 'commune',
+      'latitude': 14.7550,
+      'longitude': -17.4800,
+    },
+    {
+      'id': '',
+      'name': 'Maristes',
+      'type': 'commune',
+      'latitude': 14.7050,
+      'longitude': -17.4650,
+    },
+    {
+      'id': '',
+      'name': 'Gueule Tapée',
+      'type': 'commune',
+      'latitude': 14.6900,
+      'longitude': -17.4480,
+    },
+    {
+      'id': '',
+      'name': 'Fass',
+      'type': 'commune',
+      'latitude': 14.6950,
+      'longitude': -17.4500,
+    },
+  ];
+}

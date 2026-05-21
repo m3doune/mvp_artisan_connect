@@ -67,4 +67,73 @@ class AppStrings {
   // Profile edit success/error
   static const profileSaved = 'Profil enregistré avec succès';
   static const profileSaveError = "Erreur lors de l'enregistrement";
+
+  // Search & Discovery
+  static const searchPlaceholder = 'Plombier, électricien...';
+  static const categoriesTitle = 'Catégories';
+  static const popularNearby = 'Populaires près de vous';
+  static const seeAll = 'Voir tous →';
+  static const resultCount = '{N} résultats';
+  static const emptyNoArtisansHeading = 'Aucun artisan trouvé';
+  static const emptyNoArtisansBody =
+      'Essayez de modifier vos filtres ou de chercher une autre catégorie.';
+  static const emptyNoPopularHeading = "Pas encore d'artisans populaires";
+  static const emptyNoPopularBody =
+      'Les artisans vérifiés de votre zone apparaîtront ici.';
+  static const networkError =
+      'Impossible de charger les résultats. Vérifiez votre connexion et réessayez.';
+  static const cachedUpdatedAgo = 'Mis à jour il y a {X} min';
+  static const loadMore = 'Charger plus';
+  static const gpsPermissionPrompt =
+      'Autoriser l\'accès à votre position pour trouver des artisans près de chez vous.';
+  static const selectMyZone = 'Sélectionner ma zone';
+  static const filterRating = 'Note ⭐ 4.0+';
+  static const filterPrice = 'Prix 💰';
+  static const filterVerified = 'Vérifié 🔵';
+  static const filterAvailable = 'Disponible 🟢';
+  static const yearsExperience = '{N} ans d\'expérience';
+  static const aboutSection = 'À propos';
+  static const servicesSection = 'Services';
+  static const serviceZoneSection = 'Zone de service';
+  static const recentReviewsSection = 'Avis récents';
+  static const ratingFormat = '★ {rating} ({count} avis)';
+  static const servicePriceFormat = '{name} — {price} FCFA';
+  static const displacementFeeFormat = 'Déplacement dès {fee} FCFA';
+
+  // Zone names — matching migrations/002_seed_data.sql exactly
+  static const zonePlateau = 'Plateau';
+  static const zoneMedina = 'Médina';
+  static const zoneFann = 'Fann';
+  static const zonePointE = 'Point E';
+  static const zoneAlmadies = 'Almadies';
+  static const zoneNgor = 'Ngor';
+  static const zoneOuakam = 'Ouakam';
+  static const zoneSacreCoeur = 'Sacré-Cœur';
+  static const zoneMermoz = 'Mermoz';
+  static const zoneGrandDakar = 'Grand Dakar';
+  static const zoneGrandYoff = 'Grand Yoff';
+  static const zoneHlm = 'HLM';
+  static const zoneParcellesAssainies = 'Parcelles Assainies';
+  static const zoneGuediawaye = 'Guédiawaye';
+  static const zonePatteDOie = "Patte d'Oie";
+  static const zoneColobane = 'Colobane';
+  static const zoneYoff = 'Yoff';
+  static const zoneMaristes = 'Maristes';
+  static const zoneGueuleTapee = 'Gueule Tapée';
+  static const zoneFass = 'Fass';
+
+  // Category display names
+  static const categoryPlombier = 'Plombier';
+  static const categoryElectricien = 'Électricien';
+  static const categoryMacon = 'Maçon';
+  static const categoryMenuisier = 'Menuisier';
+  static const categoryPeintre = 'Peintre';
+  static const categorySerrurier = 'Serrurier';
+  static const categoryClimaticien = 'Climaticien';
+  static const categoryJardinier = 'Jardinier';
+  static const categoryMecanicien = 'Mécanicien';
+  static const categoryTechnicienElectromenager = 'Technicien électroménager';
+  static const categoryTapissier = 'Tapissier';
+  static const categoryVitrier = 'Vitrier';
+  static const categoryEtancheur = 'Étancheur';
 }
