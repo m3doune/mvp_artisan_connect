@@ -15,6 +15,7 @@ import '../domain/usecases/store_fcm_token.dart';
 // Re-export specialized providers.
 export 'auth_providers.dart';
 export 'nav_providers.dart';
+export 'search_providers.dart';
 
 /// NhostClient provider — created once in main() and passed via overrideWithValue.
 /// Never create NhostClient inside a provider's build().
