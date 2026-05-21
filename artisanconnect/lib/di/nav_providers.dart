@@ -6,7 +6,9 @@ import '../presentation/screens/auth/splash_screen.dart';
 import '../presentation/screens/auth/sign_in_screen.dart';
 import '../presentation/screens/auth/onboarding_screen.dart';
 import '../presentation/screens/shell/app_shell.dart';
-import '../presentation/screens/shell/home_screen.dart';
+import '../presentation/screens/search/home_screen.dart';
+import '../presentation/screens/search/search_results_screen.dart';
+import '../presentation/screens/search/artisan_detail_screen.dart';
 import '../presentation/screens/shell/activity_screen.dart';
 import '../presentation/screens/shell/messages_screen.dart';
 import '../presentation/screens/shell/profile_screen.dart';
@@ -92,6 +94,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     builder: (context, state) {
       final artisanId = state.pathParameters['artisanId']!;
       return KycStatusScreen(artisanId: artisanId);
+    },
+  ),
+  // Search results route (Plan 03 — full implementation pending).
+  GoRoute(
+    path: '/search',
+    builder: (context, state) {
+      final query = state.uri.queryParameters['query'];
+      final category = state.uri.queryParameters['category'];
+      final zone = state.uri.queryParameters['zone'];
+      return SearchResultsScreen(
+        query: query,
+        categorySlug: category,
+        zoneName: zone,
+      );
+    },
+  ),
+  // Artisan detail route (Plan 04 — full implementation pending).
+  GoRoute(
+    path: '/artisan/:id',
+    builder: (context, state) {
+      final artisanId = state.pathParameters['id']!;
+      return ArtisanDetailScreen(artisanId: artisanId);
     },
   ),
     ],

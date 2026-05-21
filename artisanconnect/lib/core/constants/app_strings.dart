@@ -100,6 +100,9 @@ class AppStrings {
   static const servicePriceFormat = '{name} — {price} FCFA';
   static const displacementFeeFormat = 'Déplacement dès {fee} FCFA';
 
+  // Home screen
+  static const homeGreetingPrefix = 'Bonjour';
+
   // Zone names — matching migrations/002_seed_data.sql exactly
   static const zonePlateau = 'Plateau';
   static const zoneMedina = 'Médina';
