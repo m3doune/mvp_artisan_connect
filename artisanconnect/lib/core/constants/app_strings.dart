@@ -73,6 +73,8 @@ class AppStrings {
   static const categoriesTitle = 'Catégories';
   static const popularNearby = 'Populaires près de vous';
   static const seeAll = 'Voir tous →';
+  static const results = 'Résultats';
+  static const resultsCount = 'résultats';
   static const resultCount = '{N} résultats';
   static const emptyNoArtisansHeading = 'Aucun artisan trouvé';
   static const emptyNoArtisansBody =
