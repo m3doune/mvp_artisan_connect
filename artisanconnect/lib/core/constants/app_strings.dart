@@ -101,6 +101,14 @@ class AppStrings {
   static const ratingFormat = '★ {rating} ({count} avis)';
   static const servicePriceFormat = '{name} — {price} FCFA';
   static const displacementFeeFormat = 'Déplacement dès {fee} FCFA';
+  static const artisanResponsePrefix = "Réponse de l'artisan:";
+  static const quotePrice = 'Tarif sur devis';
+  static const noDescription = 'Aucune description';
+  static const seeAllReviews = 'Voir tous';
+  static const bookingPlaceholder = 'Formulaire de réservation — Phase 4';
+  static const statBookings = '{N} bookings';
+  static const statAcceptance = '{N}% accepté';
+  static const artisanDetailTitle = 'Artisan';
 
   // Home screen
   static const homeGreetingPrefix = 'Bonjour';

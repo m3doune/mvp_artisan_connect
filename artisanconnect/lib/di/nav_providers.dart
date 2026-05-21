@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/constants/app_strings.dart';
 import '../presentation/screens/auth/splash_screen.dart';
 import '../presentation/screens/auth/sign_in_screen.dart';
 import '../presentation/screens/auth/onboarding_screen.dart';
@@ -110,12 +111,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       );
     },
   ),
-  // Artisan detail route (Plan 04 — full implementation pending).
+  // Artisan detail route (Plan 04 — full implementation).
   GoRoute(
     path: '/artisan/:id',
     builder: (context, state) {
       final artisanId = state.pathParameters['id']!;
       return ArtisanDetailScreen(artisanId: artisanId);
+    },
+  ),
+  // Booking create placeholder route (Phase 4 — full implementation pending).
+  GoRoute(
+    path: '/booking/create',
+    builder: (context, state) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Réservation')),
+        body: const Center(
+          child: Text(AppStrings.bookingPlaceholder),
+        ),
+      );
     },
   ),
     ],
