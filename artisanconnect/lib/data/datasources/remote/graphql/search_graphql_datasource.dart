@@ -1,4 +1,3 @@
-import '../../../../core/errors/app_exception.dart';
 import '../graphql_client.dart';
 import '../../../models/artisan_search_result_model.dart';
 import '../../../../domain/entities/search_filters.dart';

@@ -1,4 +1,3 @@
-import '../../../../core/errors/app_exception.dart';
 import '../graphql_client.dart';
 import '../../../models/category_model.dart';
 import '../../../models/zone_model.dart';

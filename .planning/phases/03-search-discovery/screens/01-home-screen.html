@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ArtisanConnect - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffddb4",
+                        "on-primary-fixed-variant": "#005300",
+                        "on-secondary": "#002e6a",
+                        "inverse-primary": "#006e01",
+                        "surface-bright": "#393939",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "surface-tint": "#3ce42f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353535",
+                        "on-error": "#690005",
+                        "surface-2": "#2E2E2E",
+                        "inverse-on-surface": "#313030",
+                        "inverse-surface": "#e5e2e1",
+                        "ink-disabled": "#666666",
+                        "background": "#131313",
+                        "on-secondary-container": "#e6ecff",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#adc6ff",
+                        "outline": "#86957e",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "surface-container": "#20201f",
+                        "surface-container-highest": "#353535",
+                        "surface-1": "#242424",
+                        "on-tertiary": "#452b00",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-fixed": "#77ff62",
+                        "secondary-container": "#0566d9",
+                        "surface-dim": "#131313",
+                        "ink-muted": "#AAAAAA",
+                        "on-primary-container": "#004c00",
+                        "error-container": "#93000a",
+                        "surface": "#131313",
+                        "tertiary": "#ffba58",
+                        "on-secondary-fixed-variant": "#004395",
+                        "border": "#3A3A3A",
+                        "primary": "#3de530",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface-variant": "#bbcbb2",
+                        "on-primary": "#000000",
+                        "secondary-fixed": "#d8e2ff",
+                        "primary-fixed-dim": "#3ce42f",
+                        "primary-container": "#00c805",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-container": "#e99c16",
+                        "outline-variant": "#3d4b37",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#002200",
+                        "on-tertiary-container": "#5a3900",
+                        "ink": "#F5F5F5",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "danger": "#FF5000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "44px",
+                        "sm": "12px",
+                        "screen-edge-v": "20px",
+                        "xs": "8px",
+                        "xxl": "48px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xxxl": "64px",
+                        "xxs": "4px",
+                        "lg": "24px",
+                        "screen-edge-h": "16px"
+                    },
+                    "fontFamily": {
+                        "display-1-mobile": ["Inter"],
+                        "caption": ["Inter"],
+                        "display-2": ["Inter"],
+                        "display-1": ["Inter"],
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "body-strong": ["Inter"],
+                        "caption-sm": ["Inter"],
+                        "title": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-1-mobile": ["32px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption": ["13px", { "lineHeight": "18px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "display-2": ["28px", { "lineHeight": "31px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-1": ["36px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline": ["22px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body": ["15px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-strong": ["15px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "caption-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "title": ["17px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #1A1A1A; /* Using requested dark background, though theme has background: #131313 */
+        }
+        /* Custom scrollbar for horizontal lists */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background font-body pb-[72px]"> <!-- Padding bottom for fixed nav -->
+<!-- TopAppBar (Hidden on Mobile as requested to use custom avatar header, but kept for desktop if needed, though mobile first is standard) -->
+<header class="hidden md:flex justify-between items-center w-full px-screen-edge-h h-14 bg-surface docked full-width top-0 z-40 sticky">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl cursor-pointer" data-icon="menu">menu</span>
+<span class="font-display-2 text-display-2 text-primary">ArtisanConnect</span>
+</div>
+<div>
+<span class="material-symbols-outlined text-primary text-2xl cursor-pointer hover:opacity-80 transition-opacity" data-icon="notifications">notifications</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-[720px] mx-auto">
+<!-- Custom Mobile Header -->
+<div class="px-screen-edge-h pt-screen-edge-v pb-md flex justify-between items-center md:hidden">
+<div>
+<p class="font-caption text-caption text-ink-muted">Bon retour</p>
+<h1 class="font-display-1-mobile text-display-1-mobile text-on-background">Bonjour, Amadou</h1>
+</div>
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-2 border border-border shrink-0">
+<img alt="Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling man with a neat beard, wearing a dark casual shirt. The background is a slightly blurred modern office setting with warm, ambient lighting. The image has a high-contrast, polished look suitable for a premium dark-mode application profile picture, conveying trust and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdZTQabwZChnVPM60sPbWDguQNZml0TV7AdNFs2WrjiTLBJ5D74bTP9cOQ3TOqV9vn-CoBoZRJpam81lLiMoTRTTtRXitc_g73sqSCBeRAoa7esvFUik8p8oj72OiCk6gskIsL_Yi9p4aDfVSfBSCEmJlsCH1hThERxfwaLEdRsA2re86tGUvhtziMtzUSepeLojzBFzHPXuHPBOncATeBQRs2fchsGQgsMLkudPm0ys_9k-gFnY5U5FXfqAFZw7pHJC5yW6F29TMu"/>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-screen-edge-h mb-lg">
+<div class="flex items-center bg-surface-2 rounded-lg px-md h-touch-target-min w-full">
+<span class="material-symbols-outlined text-ink-muted mr-3" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none text-on-background font-body w-full placeholder:text-ink-muted focus:ring-0 p-0" placeholder="Plombier, électricien..." type="text"/>
+</div>
+</div>
+<!-- Service Categories Grid (Bento Style) -->
+<div class="px-screen-edge-h mb-xl">
+<h2 class="font-title text-title text-on-background mb-md">Catégories</h2>
+<div class="grid grid-cols-2 gap-sm">
+<!-- Card 1 -->
+<div class="bg-surface-1 rounded-xl p-md border border-border flex flex-col justify-between h-[120px] hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-primary-container" data-icon="water_drop">water_drop</span>
+</div>
+<span class="font-body-strong text-body-strong text-on-background">Plomberie</span>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-1 rounded-xl p-md border border-border flex flex-col justify-between h-[120px] hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="electric_bolt">electric_bolt</span>
+</div>
+<span class="font-body-strong text-body-strong text-on-background">Électricité</span>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-1 rounded-xl p-md border border-border flex flex-col justify-between h-[120px] hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[#3B82F6]" data-icon="architecture">architecture</span>
+</div>
+<span class="font-body-strong text-body-strong text-on-background">Maçonnerie</span>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-1 rounded-xl p-md border border-border flex flex-col justify-between h-[120px] hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-outline/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="carpenter">carpenter</span>
+</div>
+<span class="font-body-strong text-body-strong text-on-background">Menuiserie</span>
+</div>
+</div>
+</div>
+<!-- Popular Near You -->
+<div class="mb-xl">
+<div class="px-screen-edge-h flex justify-between items-center mb-md">
+<h2 class="font-title text-title text-on-background">Populair près de vous</h2>
+<button class="font-caption text-caption text-primary cursor-pointer hover:opacity-80">Voir tout</button>
+</div>
+<!-- Horizontal Scroll Container -->
+<div class="flex overflow-x-auto no-scrollbar gap-sm px-screen-edge-h pb-xs">
+<!-- Artisan Card 1 -->
+<div class="bg-surface-1 rounded-xl border border-border p-sm min-w-[240px] flex-shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+<div class="flex items-start gap-3 mb-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface-2 shrink-0">
+<img alt="Artisan" class="w-full h-full object-cover" data-alt="A close-up portrait of a male electrician in dark blue workwear, looking confident. The background shows a dimly lit, modern industrial setting, perfectly matching a dark-mode, high-utility aesthetic. The lighting highlights his focused expression, conveying professionalism and trust suitable for a verified service provider." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfW_ITyMtrlRn9VcUQGopVNXiTl8tPcKf7JMGRh4XoUoLPi5qVGPZuDNrFkorS9oA6XDXTxEjEWgzcBOSH9RSdUrKEwPRCInt-NG7OuFgAAlDVn77eUh6FIY1_-qkRldpxmd9sNrz11by5tQGL-mTEqgLVxdZ_mNcleX3cLIVKCEOYj1Ki7PUH2-i3h6F5_H0OAIyNg-Dg9t8TFa33jMQkKDst4AuVMNx-vPKYU8buMMa5dbbocc0eLbypLAnLfw4BU0kTaHft11QV"/>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<h3 class="font-body-strong text-body-strong text-on-background line-clamp-1">Karamoko D.</h3>
+<span class="material-symbols-outlined text-[14px] text-[#3B82F6]" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-caption sm text-caption-sm text-ink-muted">Électricien Industriel</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-on-background">4.9</span>
+<span class="font-caption text-caption text-ink-muted">(124)</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-border/50">
+<div>
+<span class="font-caption-sm text-caption-sm text-ink-muted block">À partir de</span>
+<span class="font-body-strong text-body-strong text-on-background">15,000 FCFA</span>
+</div>
+<button class="bg-primary-container text-on-primary font-caption text-caption px-4 py-2 rounded-full h-8 flex items-center justify-center hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+<!-- Artisan Card 2 -->
+<div class="bg-surface-1 rounded-xl border border-border p-sm min-w-[240px] flex-shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+<div class="flex items-start gap-3 mb-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-surface-2 shrink-0">
+<img alt="Artisan" class="w-full h-full object-cover" data-alt="A portrait of a male plumber wearing a dark grey uniform. He is standing in a sleek, modern bathroom setting with low-key lighting that emphasizes a premium, reliable service aesthetic. The dark tones align perfectly with a modern dark-mode application, highlighting his professional demeanor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAen9Ca8_ZErxRvRDNSHAh16ZUbcWdxzd8UPZFLRNxNO0QtcqOjsMlaogVFOTxA0CjMry1RzNAp2J_ntzQPgJBX49LLPfNWlFPt4eCWIcNZN3GSuncg9kQL6WWgPV3v0c0csUhMZHZsLIVOsPGGvknvtAIRyGFsiYeLj5QwPiiJ_bdeW2KaAdIt0R2deKhHt6k_2Gpbbc-T_N__0Tv67a_RbYW_1mkU_oOsEEY9BrkACwG9mVOL-Xok-LipqFB3GOFJ8SusitOCG1u1"/>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<h3 class="font-body-strong text-body-strong text-on-background line-clamp-1">Moussa T.</h3>
+<span class="material-symbols-outlined text-[14px] text-[#3B82F6]" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-caption sm text-caption-sm text-ink-muted">Plombier Chauffagiste</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-on-background">4.8</span>
+<span class="font-caption text-caption text-ink-muted">(89)</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-border/50">
+<div>
+<span class="font-caption-sm text-caption-sm text-ink-muted block">À partir de</span>
+<span class="font-body-strong text-body-strong text-on-background">10,000 FCFA</span>
+</div>
+<button class="bg-primary-container text-on-primary font-caption text-caption px-4 py-2 rounded-full h-8 flex items-center justify-center hover:opacity-90 active:scale-95 transition-all">Réserver</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden flex justify-around items-center w-full px-2 bg-surface-1 dark:bg-surface-1 fixed bottom-0 z-50 h-[56px] shadow-lg">
+<!-- Home (Active) -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 hover:bg-surface-container-high transition-colors active:scale-95 duration-100 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-caption-sm text-caption-sm">Home</span>
+</div>
+<!-- Activity (Inactive) -->
+<div class="flex flex-col items-center justify-center text-ink-muted hover:bg-surface-container-high transition-colors cursor-pointer px-4 py-1 rounded-xl">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+<span class="font-caption-sm text-caption-sm mt-0.5">Activity</span>
+</div>
+<!-- Messages (Inactive) -->
+<div class="flex flex-col items-center justify-center text-ink-muted hover:bg-surface-container-high transition-colors cursor-pointer px-4 py-1 rounded-xl relative">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="absolute top-1 right-3 w-2 h-2 bg-danger rounded-full border border-surface-1"></span>
+<span class="font-caption-sm text-caption-sm mt-0.5">Messages</span>
+</div>
+<!-- Profile (Inactive) -->
+<div class="flex flex-col items-center justify-center text-ink-muted hover:bg-surface-container-high transition-colors cursor-pointer px-4 py-1 rounded-xl">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-caption-sm text-caption-sm mt-0.5">Profile</span>
+</div>
+</nav>
+</body></html>

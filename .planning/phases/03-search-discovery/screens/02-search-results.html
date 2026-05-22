@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search Results - ArtisanConnect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffddb4",
+                        "on-primary-fixed-variant": "#005300",
+                        "on-secondary": "#002e6a",
+                        "inverse-primary": "#006e01",
+                        "surface-bright": "#393939",
+                        "tertiary-fixed-dim": "#ffb955",
+                        "surface-tint": "#3ce42f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353535",
+                        "on-error": "#690005",
+                        "surface-2": "#2E2E2E",
+                        "inverse-on-surface": "#313030",
+                        "inverse-surface": "#e5e2e1",
+                        "ink-disabled": "#666666",
+                        "background": "#131313",
+                        "on-secondary-container": "#e6ecff",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#adc6ff",
+                        "outline": "#86957e",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#633f00",
+                        "surface-container": "#20201f",
+                        "surface-container-highest": "#353535",
+                        "surface-1": "#242424",
+                        "on-tertiary": "#452b00",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-fixed": "#77ff62",
+                        "secondary-container": "#0566d9",
+                        "surface-dim": "#131313",
+                        "ink-muted": "#AAAAAA",
+                        "on-primary-container": "#004c00",
+                        "error-container": "#93000a",
+                        "surface": "#131313",
+                        "tertiary": "#ffba58",
+                        "on-secondary-fixed-variant": "#004395",
+                        "border": "#3A3A3A",
+                        "primary": "#3de530",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed": "#291800",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface-variant": "#bbcbb2",
+                        "on-primary": "#000000",
+                        "secondary-fixed": "#d8e2ff",
+                        "primary-fixed-dim": "#3ce42f",
+                        "primary-container": "#00c805",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-container": "#e99c16",
+                        "outline-variant": "#3d4b37",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#002200",
+                        "on-tertiary-container": "#5a3900",
+                        "ink": "#F5F5F5",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "danger": "#FF5000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "44px",
+                        "sm": "12px",
+                        "screen-edge-v": "20px",
+                        "xs": "8px",
+                        "xxl": "48px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xxxl": "64px",
+                        "xxs": "4px",
+                        "lg": "24px",
+                        "screen-edge-h": "16px"
+                    },
+                    "fontFamily": {
+                        "display-1-mobile": ["Inter"],
+                        "caption": ["Inter"],
+                        "display-2": ["Inter"],
+                        "display-1": ["Inter"],
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "body-strong": ["Inter"],
+                        "caption-sm": ["Inter"],
+                        "title": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-1-mobile": ["32px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption": ["13px", { "lineHeight": "18px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "display-2": ["28px", { "lineHeight": "31px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-1": ["36px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline": ["22px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body": ["15px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-strong": ["15px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "caption-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "title": ["17px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-[72px]">
+<!-- Header (Task Context: Back Button + Query) -->
+<header class="bg-surface dark:bg-surface w-full px-screen-edge-h h-14 flex items-center gap-xs sticky top-0 z-40 border-b border-border">
+<button class="h-touch-target-min w-touch-target-min flex items-center justify-center text-primary dark:text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex-1">
+<div class="bg-surface-2 h-10 rounded-lg flex items-center px-sm gap-xs">
+<span class="material-symbols-outlined text-ink-muted text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-on-surface font-body text-body w-full p-0" readonly="" type="text" value="Plombiers à Almadies"/>
+<button class="text-ink-muted">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Filter Chips -->
+<div class="px-screen-edge-h py-sm flex gap-xs overflow-x-auto no-scrollbar border-b border-border bg-background">
+<button class="h-8 px-sm rounded-full bg-surface-2 border border-border flex items-center gap-xxs whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px] text-primary">tune</span>
+<span class="font-caption text-caption text-on-surface">Filtres</span>
+</button>
+<button class="h-8 px-sm rounded-full bg-surface-2 border border-border flex items-center gap-xxs whitespace-nowrap">
+<span class="font-caption text-caption text-on-surface">Note: 4.5+</span>
+<span class="material-symbols-outlined text-[16px] text-ink-muted">keyboard_arrow_down</span>
+</button>
+<button class="h-8 px-sm rounded-full bg-surface-2 border border-border flex items-center gap-xxs whitespace-nowrap">
+<span class="font-caption text-caption text-on-surface">Prix</span>
+<span class="material-symbols-outlined text-[16px] text-ink-muted">keyboard_arrow_down</span>
+</button>
+<button class="h-8 px-sm rounded-full bg-primary-container text-on-primary-container border border-primary flex items-center gap-xxs whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-caption text-caption text-on-primary-container">Verified</span>
+</button>
+</div>
+<!-- Main Content Canvas -->
+<main class="px-screen-edge-h py-md flex flex-col gap-md max-w-[720px] mx-auto w-full">
+<p class="font-caption text-caption text-ink-muted">12 résultats trouvés</p>
+<!-- Artisan Card 1 -->
+<article class="bg-surface-1 rounded-xl p-sm flex flex-col gap-sm border border-border shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+<div class="flex gap-sm">
+<img alt="Profile of Amadou Ndiaye" class="w-16 h-16 rounded-lg object-cover" data-alt="A professional headshot of an African male plumber wearing a dark grey work shirt, smiling confidently. The lighting is studio quality, high-contrast, moody dark theme. The background is a blurred workshop with subtle green neon accents, perfectly matching a premium modern gig economy app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYnUB5E-WDIq4zNkZgUpxPFASYv4RF2yGpLClIY-rmoiqUVYepW6i2k3uBFnUpHZRDrn_HxcGgz49IfXAS2huHGcLDsTsozH72TnaYu-L_HOI1wc5KvtApHNXkN9QqUYit7Zar_PTgh4jfAsXkB31u7D6fj2cCspP1wI9XVwjCPOdy0YuSefrXJimhc5owR2Sr2BteaDUE-OZOVDynV2-UYDmEZQgZBgCKfbBVSNvCXR2mB-KqbdN_JyDwG4qEjQzNsSs1745zhW9i"/>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-xs">
+<h3 class="font-title text-title text-on-surface">Amadou Ndiaye</h3>
+<span class="bg-[#3B82F6] text-white text-[10px] px-1.5 py-0.5 rounded-full flex items-center gap-[2px] font-bold tracking-wider">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span> V+
+                        </span>
+</div>
+<p class="font-body text-body text-ink-muted">Plombier Expert</p>
+<div class="flex items-center gap-xxs mt-1">
+<span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-on-surface">4.9</span>
+<span class="font-caption text-caption text-ink-disabled">(124 avis)</span>
+<span class="text-ink-disabled mx-1">•</span>
+<span class="material-symbols-outlined text-ink-muted text-[14px]">location_on</span>
+<span class="font-caption text-caption text-ink-muted">Almadies</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-2 rounded-lg p-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">directions_car</span>
+<p class="font-caption text-caption text-on-surface">Déplacement dès 2 000 FCFA</p>
+</div>
+<div class="flex gap-xs mt-1">
+<button class="h-touch-target-min flex-1 rounded-full border border-border text-on-surface font-body-strong text-body-strong flex items-center justify-center">
+                    Voir profil
+                </button>
+<button class="h-touch-target-min flex-[2] rounded-full bg-primary-container text-on-primary font-body-strong text-body-strong flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined">calendar_today</span>
+                    Réserver
+                </button>
+</div>
+</article>
+<!-- Artisan Card 2 -->
+<article class="bg-surface-1 rounded-xl p-sm flex flex-col gap-sm border border-border shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+<div class="flex gap-sm">
+<div class="w-16 h-16 rounded-lg bg-surface-2 flex items-center justify-center text-display-2 text-ink-muted font-display-2">
+                    SF
+                </div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-xs">
+<h3 class="font-title text-title text-on-surface">Saliou Faye</h3>
+<span class="bg-[#3B82F6] text-white text-[10px] px-1.5 py-0.5 rounded-full flex items-center gap-[2px] font-bold tracking-wider">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span> V+
+                        </span>
+</div>
+<p class="font-body text-body text-ink-muted">Plomberie &amp; Chauffage</p>
+<div class="flex items-center gap-xxs mt-1">
+<span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-on-surface">4.8</span>
+<span class="font-caption text-caption text-ink-disabled">(89 avis)</span>
+<span class="text-ink-disabled mx-1">•</span>
+<span class="material-symbols-outlined text-ink-muted text-[14px]">location_on</span>
+<span class="font-caption text-caption text-ink-muted">Ngor-Almadies</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-2 rounded-lg p-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">directions_car</span>
+<p class="font-caption text-caption text-on-surface">Déplacement dès 2 500 FCFA</p>
+</div>
+<div class="flex gap-xs mt-1">
+<button class="h-touch-target-min flex-1 rounded-full border border-border text-on-surface font-body-strong text-body-strong flex items-center justify-center">
+                    Voir profil
+                </button>
+<button class="h-touch-target-min flex-[2] rounded-full bg-primary-container text-on-primary font-body-strong text-body-strong flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined">calendar_today</span>
+                    Réserver
+                </button>
+</div>
+</article>
+<!-- Artisan Card 3 -->
+<article class="bg-surface-1 rounded-xl p-sm flex flex-col gap-sm border border-border shadow-[0_2px_8px_rgba(0,0,0,0.3)] opacity-75">
+<div class="flex gap-sm">
+<img alt="Profile of Cheikh Diop" class="w-16 h-16 rounded-lg object-cover grayscale" data-alt="A professional headshot of a young African male artisan in a dark utility vest. Deep shadows and high contrast lighting, perfectly aligned with a premium dark mode UI aesthetic. Solid dark grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAMPQivP5TeU-IubiIn_H36ivzyejcLiGtK4nLd7FXXOREYaedCjvBJ0f10U1UyCUhGed24pCaq68Id_wLkOK2x-Q3t3-k5IvTwuwOWu53oL4Y9lLxvXPRBDFlmbmU5TO3PCdp9VS7kLrDWP7BM9UKnk-w35L7BHAQLNcKiuEqAyrbgC09fU7GlV1ENBav6wEN7BV__eC1pKZK1qmEXlUvszQH7pqvitb2u_92vTdHZdl-A9gBN_9IG57JhM-H5SGSqJGXBzUSD22y"/>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-xs">
+<h3 class="font-title text-title text-on-surface">Cheikh Diop</h3>
+</div>
+<p class="font-body text-body text-ink-muted">Interventions Rapides</p>
+<div class="flex items-center gap-xxs mt-1">
+<span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-on-surface">4.6</span>
+<span class="font-caption text-caption text-ink-disabled">(42 avis)</span>
+<span class="text-ink-disabled mx-1">•</span>
+<span class="material-symbols-outlined text-ink-muted text-[14px]">location_on</span>
+<span class="font-caption text-caption text-ink-muted">Mamelles (Proche Almadies)</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-2 rounded-lg p-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-ink-muted text-[18px]">directions_car</span>
+<p class="font-caption text-caption text-ink-muted">Déplacement dès 3 000 FCFA</p>
+</div>
+<div class="flex gap-xs mt-1">
+<button class="h-touch-target-min w-full rounded-full border border-border text-on-surface font-body-strong text-body-strong flex items-center justify-center">
+                    Voir profil (Occupé)
+                </button>
+</div>
+</article>
+</main>
+<!-- Bottom Nav - Explicitly required to be active on Home, but as per guidelines, transactional/task pages (like a specific search result with a back button) usually suppress nav. However, user explicitly requested "Bottom navigation active on Home." -->
+<nav class="bg-surface-1 dark:bg-surface-1 fixed bottom-0 w-full z-50 h-[56px] shadow-lg flex justify-around items-center px-2 border-t-0 md:hidden pb-safe">
+<!-- Home (Active) -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 hover:bg-surface-container-high transition-colors scale-95 duration-100 ease-in-out h-full min-w-[touch-target-min]">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-caption-sm text-caption-sm">Home</span>
+</button>
+<!-- Activity -->
+<button class="flex flex-col items-center justify-center text-ink-muted hover:bg-surface-container-high transition-colors h-full min-w-[touch-target-min]">
+<span class="material-symbols-outlined text-[24px]">pending_actions</span>
+<span class="font-caption-sm text-caption-sm">Activity</span>
+</button>
+<!-- Messages -->
+<button class="flex flex-col items-center justify-center text-ink-muted hover:bg-surface-container-high transition-colors h-full min-w-[touch-target-min]">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+<span class="font-caption-sm text-caption-sm">Messages</span>
+</button>
+<!-- Profile -->
+<button class="flex flex-col items-center justify-center text-ink-muted hover:bg-surface-container-high transition-colors h-full min-w-[touch-target-min]">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="font-caption-sm text-caption-sm">Profile</span>
+</button>
+</nav>
+</body></html>

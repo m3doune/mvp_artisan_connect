@@ -7,7 +7,6 @@ import '../data/repositories/search_repository_impl.dart';
 import '../data/repositories/static_data_repository_impl.dart';
 import '../domain/repositories/search_repository.dart';
 import '../domain/repositories/static_data_repository.dart';
-import '../services/isar_service.dart';
 import 'providers.dart';
 
 /// Search GraphQL datasource provider.

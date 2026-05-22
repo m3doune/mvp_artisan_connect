@@ -3,7 +3,6 @@ import 'package:mocktail/mocktail.dart';
 import 'package:artisanconnect/data/datasources/remote/graphql/static_data_graphql_datasource.dart';
 import 'package:artisanconnect/data/repositories/static_data_repository_impl.dart';
 import 'package:artisanconnect/domain/entities/category.dart';
-import 'package:artisanconnect/domain/entities/zone.dart';
 import 'package:artisanconnect/services/isar_service.dart';
 import 'package:artisanconnect/data/models/zone_model.dart';
 import 'package:artisanconnect/data/models/category_model.dart';
