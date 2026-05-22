@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>ArtisanConnect - Détails de la Demande</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#3ce42f",
+                        "surface-variant": "#353535",
+                        "secondary-container": "#06bb63",
+                        "outline": "#86957e",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-fixed-variant": "#005300",
+                        "on-primary-fixed": "#002200",
+                        "on-primary": "#003a00",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-container": "#ff86ad",
+                        "primary-fixed-dim": "#3ce42f",
+                        "primary-container": "#00c805",
+                        "on-tertiary-container": "#781a41",
+                        "on-secondary-fixed": "#00210c",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#bbcbb2",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#006e01",
+                        "tertiary-fixed": "#ffd9e1",
+                        "surface-container-low": "#1c1b1b",
+                        "surface": "#131313",
+                        "tertiary-fixed-dim": "#ffb1c6",
+                        "outline-variant": "#3d4b37",
+                        "on-tertiary-fixed-variant": "#812247",
+                        "on-tertiary": "#630631",
+                        "on-secondary-container": "#00431f",
+                        "background": "#131313",
+                        "primary": "#3de530",
+                        "on-error": "#690005",
+                        "primary-fixed": "#77ff62",
+                        "secondary": "#4ae183",
+                        "on-surface": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-bright": "#393939",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-highest": "#353535",
+                        "surface-container": "#20201f",
+                        "on-tertiary-fixed": "#3f001c",
+                        "tertiary": "#ffb2c7",
+                        "on-background": "#e5e2e1",
+                        "on-secondary": "#003919",
+                        "secondary-fixed": "#6bfe9c",
+                        "surface-dim": "#131313",
+                        "secondary-fixed-dim": "#4ae183",
+                        "on-primary-container": "#004c00",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#005228"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "64px",
+                        "lg": "40px",
+                        "margin-mobile": "20px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "gutter": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #1A1A1A; /* Fixed background as requested */
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(38, 38, 38, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid #333333;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface z-50 flex items-center h-16 px-margin-mobile border-b border-surface-variant transition-colors">
+<button class="mr-4 text-on-surface active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-sm-mobile text-headline-sm-mobile font-bold text-on-surface">Demande: Fuite d'eau</h1>
+</header>
+<main class="pt-20 px-margin-mobile max-w-2xl mx-auto">
+<!-- Request Card (Main Content) -->
+<section class="mb-lg">
+<div class="glass-card rounded-xl p-md">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="water_drop" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Fuite d'eau</h2>
+<p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="location_on">location_on</span> Dakar Plateau
+                            </p>
+</div>
+</div>
+<span class="bg-[#ff5722] text-white px-3 py-1 rounded-full font-label-md text-[10px] tracking-wider font-bold">URGENT</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Bonjour, un tuyau a rompu sous l'évier de la cuisine, l'eau s'écoule rapidement. J'ai besoin d'une intervention immédiate pour éviter un dégât des eaux plus important.
+                </p>
+<!-- Metadata Row -->
+<div class="flex items-center gap-4 mb-md">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                        Il y a 5 min
+                    </div>
+</div>
+<!-- Attached Photos -->
+<div class="space-y-sm">
+<h3 class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant opacity-70">Photos jointes</h3>
+<div class="flex gap-sm overflow-x-auto custom-scrollbar pb-2">
+<div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden border border-outline-variant">
+<img alt="Kitchen sink leak" class="w-full h-full object-cover" data-alt="A high-contrast close-up shot of a metallic kitchen pipe leaking water onto a dark tiled floor. The lighting is moody and dramatic with bright reflections on the water droplets, creating a professional and urgent atmosphere. The visual style is sleek and modern with deep blacks and sharp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAdeOqEDshaxVdwUQorbl3Js-QGPx6jUg935RCLW2sfZisGoXP12Z7Ikzp6GQKLr8P9lwkpK6OE9JPbIrYt-cBBxcvcJx2W5yopyMMpzbg500DZ1eBtWUH7M9M19IlCb208LoOnBT1QXvWmLbkDbJctpCXScg43XxQL4HT1AYtAUx_p0KZNS0H4AeujTfInjRd-XvWxr4dU8rgSMVi06psTQTVG9_bLbvivTlG4DdajdBvvDHu1TW7KYxQcsqfsj5aj8sEP-PqOC7M"/>
+</div>
+<div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden border border-outline-variant">
+<img alt="Plumbing tools" class="w-full h-full object-cover" data-alt="A professional top-down view of plumbing tools arranged neatly on a dark, textured slate surface. The lighting is focused and clean, highlighting the metallic textures of wrenches and pipes. The color palette consists of deep charcoals and bright silver highlights, maintaining a minimalist and high-precision aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC9fXATfPHs_HE2rBsD0HYd7DVJlLc3nDk55wmbWjGUgiMYNSDXNqsBQGt9QwVY2vlfvmjbg3DxHidAHXDfOZFAbI7ZH_Jbpv_zSl04HSrHZ0EYJ96QkXtxvEu3I7CSOfgC52PNzsS0xSlkStSxsWYk5iZjHeqosdONBEo31LjbEVpJdgSZFMznSQi498Muu9DU933Xa5hv2oPkK9_OfMZFDT8tPQZ-XY2SWJBnk7g8AFRnGS8BSX1visOXJwjojqYJnYIu5caZXOy"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Applicants Section Header -->
+<section class="mb-md flex justify-between items-end">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Candidatures <span class="text-primary">(3)</span></h2>
+<button class="text-primary font-label-md hover:underline">Voir tout</button>
+</section>
+<!-- Applicants List -->
+<div class="space-y-md">
+<!-- Applicant Card 1 (Selected) -->
+<div class="glass-card rounded-xl p-md border-2 border-primary ring-1 ring-primary/20">
+<div class="flex gap-md mb-md">
+<div class="relative">
+<img alt="Mamadou Diallo" class="w-12 h-12 rounded-full object-cover border border-primary" data-alt="A professional headshot of a smiling West African man in his 30s, wearing a clean work uniform. The background is a soft-focus workshop with warm lighting. The image has a high-quality, trustworthy aesthetic with natural skin tones and sharp clarity, framed in a modern circular format." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsX3xfA6ZNrQmyX5ApyBOHANrYN6kukRxA0LeIeoiFaJLu4kRgVkrndYJ9ZpF9rmsv27Uhyzd0Yih3tmXzG110ANW9JtaczOQ8nz65fqcsJSSDYvHamkN4yMUIwozfhQfJ7W9k9MTl-jpFVrsEdHYDLIex-jkwldKz8duCPAvibN4bj7vqIm5fP0PbK4jvHegG5xYUPnNjKdo26CIOlR9NgMFl1-evpyQD1N1crbZqTyw8f93dYUps_bP4bb5b6dwcTM9ANPubnG8Q"/>
+<div class="absolute -right-1 -bottom-1 bg-primary text-on-primary rounded-full p-0.5 border-2 border-background">
+<span class="material-symbols-outlined text-[12px] block" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mamadou Diallo</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.8 (12)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3 ans d'expérience</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 bg-primary text-on-primary-container h-12 rounded-lg font-label-md hover:opacity-90 active:scale-95 transition-all flex items-center justify-center">Accepter</button>
+<button class="flex-1 bg-surface-container-high text-on-surface-variant h-12 rounded-lg font-label-md hover:bg-surface-variant active:scale-95 transition-all flex items-center justify-center">Refuser</button>
+</div>
+</div>
+<!-- Applicant Card 2 -->
+<div class="glass-card rounded-xl p-md">
+<div class="flex gap-md">
+<div class="relative">
+<img alt="Fatou Ndiaye" class="w-12 h-12 rounded-full object-cover border border-surface-variant" data-alt="A professional portrait of a confident West African woman with a warm expression, wearing professional attire. The lighting is bright and modern, set against a minimalist clean background. The visual style is high-contrast and professional, emphasizing expertise and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcDM1Mum7NluiDFJtMOhCaDXIfWDFTkh08i0gvXbSaPodkjbJszyLe2Cdv_dt667PaKQovegDVjGciOB5UUBuNNlzx0t_oP-55yC237h-hScR5EEUe6prHJP-4lN7XdmrDf5mEd4S0uUT__901m3NFSmHgETY05-7YvHe3Ru7X1yRtkXU9rKcwRksUAqzsiGMms7ZnxKXsjfXQCkxm_5vO0mDwqoxbuYDXq2l8s6g30-SISDqgHZ4zPcDGb2a2hAyxKTwHbK8oPosU"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Fatou Ndiaye</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.9 (24)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">5 ans d'expérience</p>
+</div>
+</div>
+</div>
+<!-- Applicant Card 3 -->
+<div class="glass-card rounded-xl p-md">
+<div class="flex gap-md">
+<div class="relative">
+<img alt="Ibrahim Sarr" class="w-12 h-12 rounded-full object-cover border border-surface-variant" data-alt="A portrait of a young African male artisan in a contemporary workshop setting. The lighting is soft and natural, highlighting a friendly and approachable demeanor. The image style is sharp and premium, with a palette of deep earth tones and vibrant green accents in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByRsv6LNMOKX7Z26E6ONwoYPJKbtFwkIR0ohoaKHOiMEWHggQnKTJZ4LcG3Ay6HNSKu4XA5eIsaOUzgAhGh9wbLTIT3vwCCW9pkrRml62Qr10XFTDMY4FldrYz4UoSvJeiV8YtW7yjXwvZNUpLELyys1KRrkXDPaQM7X8P2Qv2jX1SI4ximI4DJILp5LN4321J8W_Kp6g6D2O_BVtGlOurh1rN4-npcx3MMwAnrPWJNxP6Rq-cbbqlFVBbACGa-hqeiuSaZWCbQnNq"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ibrahim Sarr</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.7 (8)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2 ans d'expérience</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="mt-xl pb-md">
+<button class="w-full bg-surface-container-high text-on-surface-variant py-4 rounded-xl font-label-md border border-outline-variant opacity-60 cursor-not-allowed">
+                Fermer la demande
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface border-t border-surface-variant/20">
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="assignment" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-md text-label-md mt-0.5">Missions</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-md text-label-md mt-0.5">Messages</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md mt-0.5">Profil</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md mt-0.5">Paramètres</span>
+</button>
+</nav>
+<script>
+        // Simple ripple-like effect on applicant cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (this.classList.contains('border-primary')) return;
+                
+                // Purely aesthetic micro-interaction
+                this.classList.add('scale-[0.98]');
+                setTimeout(() => this.classList.remove('scale-[0.98]'), 150);
+            });
+        });
+    </script>
+</body></html>

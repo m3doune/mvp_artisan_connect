@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        /* Custom Scrollbar for better dark UI feel */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#353535",
+                        "tertiary-fixed-dim": "#ffb1c6",
+                        "on-secondary-fixed": "#00210c",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary": "#003919",
+                        "secondary-fixed-dim": "#4ae183",
+                        "surface-container": "#20201f",
+                        "secondary-fixed": "#6bfe9c",
+                        "inverse-on-surface": "#313030",
+                        "surface": "#131313",
+                        "on-secondary-fixed-variant": "#005228",
+                        "outline-variant": "#3d4b37",
+                        "surface-bright": "#393939",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary": "#003a00",
+                        "on-tertiary-container": "#781a41",
+                        "on-surface-variant": "#bbcbb2",
+                        "on-primary-fixed-variant": "#005300",
+                        "on-background": "#e5e2e1",
+                        "surface-tint": "#3ce42f",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131313",
+                        "on-tertiary-fixed-variant": "#812247",
+                        "tertiary": "#ffb2c7",
+                        "on-tertiary-fixed": "#3f001c",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-container": "#00431f",
+                        "tertiary-container": "#ff86ad",
+                        "outline": "#86957e",
+                        "secondary-container": "#06bb63",
+                        "tertiary-fixed": "#ffd9e1",
+                        "inverse-primary": "#006e01",
+                        "on-primary-fixed": "#002200",
+                        "on-tertiary": "#630631",
+                        "on-primary-container": "#004c00",
+                        "error-container": "#93000a",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "primary": "#3de530",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#3ce42f",
+                        "secondary": "#4ae183",
+                        "primary-container": "#00c805",
+                        "surface-variant": "#353535",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "primary-fixed": "#77ff62"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "margin-mobile": "20px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex flex-col pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface border-b border-surface-variant">
+<button aria-label="Back" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-highest active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Réserver Moussa Diallo</h1>
+<button aria-label="Share" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-highest active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+</header>
+<main class="mt-16 px-margin-mobile pt-md space-y-md">
+<!-- Artisan Summary Card -->
+<section class="bg-surface-container-low border border-surface-container-highest p-sm rounded-xl flex items-center space-x-sm">
+<div class="relative w-[48px] h-[48px]">
+<img alt="Moussa Diallo" class="w-full h-full rounded-full object-cover" data-alt="A professional close-up portrait of a West African male artisan with a warm, confident expression. The lighting is soft and cinematic, highlighting his features against a clean, dark minimalist background. The style is modern and high-contrast, fitting for a premium service application. The color palette is dominated by deep charcoal and subtle warm skin tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI81tlYdniijEDdTk1cX_7MXPqS1-pPB3BAYvtAT_CNrOzmewT_oxNzF93sycwVMIg2B1C2EXYC0gL5inO3FEh9mnvYfJlWIJsAWIaqNfD2PHyW5_vKxSvjfe6DfHYMOg66Xp0NNsPuh9Xo4ORKFMRaIsyOkSrBSfhyZrqIfY0uVXxxMTEUZ_JsOqcjNKNVCLveMOFSp5qxypjYa42yQxAQMtKoFD2nkFl-AT1Qf1qfsgcdNMNX-lg7jfg5xbQNemwZ4uMGWAg237y"/>
+<div class="absolute bottom-0 right-0 bg-primary w-4 h-4 rounded-full flex items-center justify-center border-2 border-surface-container-low">
+<span class="material-symbols-outlined text-[10px] text-on-primary font-bold">check</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Moussa Diallo</h2>
+<div class="flex items-center space-x-1">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.8</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Plombier • Almadies</p>
+<p class="font-label-md text-label-md text-primary mt-xs">Déplacement dès 2 000 FCFA</p>
+</div>
+</section>
+<!-- Booking Form -->
+<form class="space-y-lg">
+<!-- Date Picker -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Date de l'intervention</label>
+<div class="bg-surface-container-low border border-surface-container-highest rounded-xl p-sm">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-headline-sm text-headline-sm">Octobre 2023</span>
+<div class="flex space-x-sm">
+<span class="material-symbols-outlined text-on-surface-variant">chevron_left</span>
+<span class="material-symbols-outlined text-primary">chevron_right</span>
+</div>
+</div>
+<div class="calendar-grid text-center font-label-md text-on-surface-variant mb-base">
+<span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+</div>
+<div class="calendar-grid gap-y-base">
+<span class="py-2 text-on-surface-variant/30">25</span>
+<span class="py-2 text-on-surface-variant/30">26</span>
+<span class="py-2 text-on-surface-variant/30">27</span>
+<span class="py-2 text-on-surface-variant/30">28</span>
+<span class="py-2 text-on-surface-variant/30">29</span>
+<span class="py-2 text-on-surface-variant/30">30</span>
+<button class="py-2 hover:bg-surface-container-highest rounded-lg transition-colors" type="button">1</button>
+<button class="py-2 hover:bg-surface-container-highest rounded-lg transition-colors" type="button">2</button>
+<button class="py-2 hover:bg-surface-container-highest rounded-lg transition-colors" type="button">3</button>
+<button class="py-2 hover:bg-surface-container-highest rounded-lg transition-colors" type="button">4</button>
+<button class="py-2 bg-primary text-on-primary font-bold rounded-lg scale-110 shadow-[0_0_15px_rgba(61,229,48,0.3)]" type="button">5</button>
+<button class="py-2 hover:bg-surface-container-highest rounded-lg transition-colors" type="button">6</button>
+<button class="py-2 hover:bg-surface-container-highest rounded-lg transition-colors" type="button">7</button>
+<!-- Simplified rest of month -->
+<span class="py-2">...</span><span class="py-2">...</span><span class="py-2">...</span><span class="py-2">...</span><span class="py-2">...</span><span class="py-2">...</span><span class="py-2">...</span>
+</div>
+</div>
+</div>
+<!-- Time Picker -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Heure</label>
+<div class="flex space-x-gutter">
+<div class="flex-1 bg-surface-container-low border-b-2 border-primary p-sm flex items-center justify-between">
+<select class="bg-transparent border-none focus:ring-0 text-on-surface w-full appearance-none">
+<option>09 h</option>
+<option selected="">10 h</option>
+<option>11 h</option>
+</select>
+<span class="material-symbols-outlined text-primary text-sm">expand_more</span>
+</div>
+<div class="flex-1 bg-surface-container-low border-b-2 border-primary p-sm flex items-center justify-between">
+<select class="bg-transparent border-none focus:ring-0 text-on-surface w-full appearance-none">
+<option>00</option>
+<option selected="">30</option>
+<option>45</option>
+</select>
+<span class="material-symbols-outlined text-primary text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Address -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Lieu de l'intervention</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none border-b-2 border-primary p-sm text-on-surface focus:ring-0" type="text" value="Almadies, Dakar"/>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-primary">location_on</span>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-base">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Description du problème</label>
+<div class="relative">
+<textarea class="w-full bg-surface-container-low border-none border-b-2 border-primary p-sm text-on-surface focus:ring-0 min-h-[120px] resize-none" maxlength="300" oninput="document.getElementById('char-count').innerText = this.value.length + '/300'" placeholder="Décrivez ce que vous besoin..."></textarea>
+<div class="absolute bottom-sm right-sm font-label-md text-label-md text-on-surface-variant" id="char-count">0/300</div>
+</div>
+</div>
+<!-- Summary Section -->
+<section class="space-y-base">
+<h3 class="font-headline-sm text-headline-sm font-bold">Récapitulatif</h3>
+<div class="bg-surface-container-highest/30 border border-surface-container-highest rounded-xl p-md space-y-sm">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Date &amp; Heure</span>
+<span class="text-on-surface font-semibold">5 Octobre, 10:30</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Zone</span>
+<span class="text-on-surface font-semibold">Almadies, Dakar</span>
+</div>
+<div class="h-px bg-surface-container-highest"></div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface font-bold">Frais de déplacement</span>
+<span class="text-primary font-extrabold">2 000 FCFA</span>
+</div>
+</div>
+</section>
+</form>
+</main>
+<!-- Fixed Action Footer -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface p-margin-mobile pt-sm space-y-sm shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+<button class="w-full bg-primary-container text-on-primary-container font-headline-sm py-4 rounded-full font-bold active:scale-95 transition-all duration-200 flex items-center justify-center space-x-sm">
+<span>Confirmer la réservation</span>
+<span class="material-symbols-outlined">send</span>
+</button>
+<p class="text-center font-label-md text-label-md text-on-surface-variant pb-xs">
+            L'artisan aura 24h pour accepter votre demande.
+        </p>
+</footer>
+<!-- Bottom Nav Bar (Suppressed as per rules for task-focused page, but shown if navigation is required) -->
+<!-- However, the shell visibility rule says suppress for Back action sub-pages. This page has a Back button. -->
+<script>
+        // Micro-interaction for form focus
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.02]');
+                input.parentElement.classList.add('transition-transform');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.02]');
+            });
+        });
+    </script>
+</body></html>

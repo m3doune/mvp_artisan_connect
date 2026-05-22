@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Custom Swipe Action Styling */
+        .swipe-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .swipe-actions-left, .swipe-actions-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            width: 100px;
+            z-index: 0;
+        }
+        .swipe-actions-left { left: 0; justify-content: flex-start; }
+        .swipe-actions-right { right: 0; justify-content: flex-end; }
+        .card-content {
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#781a41",
+                        "error-container": "#93000a",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#353535",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e5e2e1",
+                        "outline": "#86957e",
+                        "on-background": "#e5e2e1",
+                        "surface": "#131313",
+                        "primary-container": "#00c805",
+                        "on-tertiary-fixed-variant": "#812247",
+                        "on-primary-fixed-variant": "#005300",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-container": "#06bb63",
+                        "tertiary-container": "#ff86ad",
+                        "on-secondary-fixed-variant": "#005228",
+                        "primary": "#3de530",
+                        "surface-tint": "#3ce42f",
+                        "secondary-fixed-dim": "#4ae183",
+                        "surface-variant": "#353535",
+                        "tertiary-fixed": "#ffd9e1",
+                        "background": "#131313",
+                        "on-surface-variant": "#bbcbb2",
+                        "on-tertiary": "#630631",
+                        "outline-variant": "#3d4b37",
+                        "primary-fixed": "#77ff62",
+                        "inverse-on-surface": "#313030",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#00210c",
+                        "on-secondary-container": "#00431f",
+                        "on-primary-fixed": "#002200",
+                        "surface-dim": "#131313",
+                        "on-tertiary-fixed": "#3f001c",
+                        "on-secondary": "#003919",
+                        "surface-bright": "#393939",
+                        "on-primary-container": "#004c00",
+                        "inverse-primary": "#006e01",
+                        "tertiary": "#ffb2c7",
+                        "primary-fixed-dim": "#3ce42f",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary": "#4ae183",
+                        "secondary-fixed": "#6bfe9c",
+                        "surface-container": "#20201f",
+                        "on-primary": "#003a00",
+                        "tertiary-fixed-dim": "#ffb1c6",
+                        "surface-container-lowest": "#0e0e0e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "gutter": "16px",
+                        "md": "24px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "margin-mobile": "20px",
+                        "lg": "40px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top AppBar (from JSON) -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex items-center justify-between px-margin-mobile h-16 w-full">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-highest transition-colors active:scale-95 duration-100 p-2 rounded-full" data-icon="menu">menu</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">Activité</h1>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-highest transition-colors active:scale-95 duration-100 p-2 rounded-full" data-icon="notifications">notifications</button>
+</header>
+<main class="pt-16 pb-24 min-h-screen">
+<!-- Pull to Refresh Visual Indicator -->
+<div class="flex justify-center py-4 text-primary">
+<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span>
+</div>
+<!-- Filter Tabs -->
+<div class="sticky top-16 z-40 bg-surface/90 backdrop-blur-md px-margin-mobile overflow-x-auto hide-scrollbar">
+<div class="flex space-x-6 border-b border-outline-variant h-12 items-center min-w-max">
+<button class="h-full px-2 border-b-2 border-primary text-primary font-bold flex items-center transition-all">Toutes</button>
+<button class="h-full px-2 text-on-surface-variant font-body-md hover:text-on-surface transition-all">À venir</button>
+<button class="h-full px-2 text-on-surface-variant font-body-md hover:text-on-surface transition-all">En cours</button>
+<button class="h-full px-2 text-on-surface-variant font-body-md hover:text-on-surface transition-all">Terminées</button>
+<button class="h-full px-2 text-on-surface-variant font-body-md hover:text-on-surface transition-all">Annulées</button>
+</div>
+</div>
+<!-- Bookings List -->
+<div class="px-margin-mobile mt-md space-y-md">
+<!-- Card 1: À venir -->
+<div class="swipe-container rounded-xl">
+<!-- Swipe Actions Underlay -->
+<div class="swipe-actions-left bg-primary-container text-on-primary-container pl-4 rounded-l-xl">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<div class="swipe-actions-right bg-error-container text-on-error-container pr-4 rounded-r-xl">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</div>
+<!-- Main Card -->
+<div class="card-content bg-surface-container border border-outline-variant p-md rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Samedi 25 Oct. • 10:30</span>
+<h3 class="font-headline-sm text-headline-sm mt-1">Moussa Diallo</h3>
+</div>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-label-md font-bold">Confirmé</span>
+</div>
+<div class="space-y-2 mb-md">
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-2" data-icon="handyman">handyman</span>
+<span class="text-body-sm font-body-sm">Réparation de fuite d'eau</span>
+</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-2" data-icon="location_on">location_on</span>
+<span class="text-body-sm font-body-sm">Almadies, Dakar</span>
+</div>
+</div>
+<button class="w-full bg-surface-container-highest text-on-surface font-bold py-3 rounded-lg border border-outline-variant hover:bg-outline-variant/50 active:scale-95 transition-all">
+                        Détails
+                    </button>
+</div>
+</div>
+<!-- Card 2: En cours -->
+<div class="swipe-container rounded-xl">
+<div class="swipe-actions-left bg-primary-container text-on-primary-container pl-4 rounded-l-xl">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<div class="swipe-actions-right bg-error-container text-on-error-container pr-4 rounded-r-xl">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</div>
+<div class="card-content bg-surface-container border border-outline-variant p-md rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider">Aujourd'hui • 14:00</span>
+<h3 class="font-headline-sm text-headline-sm mt-1">Saliou Faye</h3>
+</div>
+<span class="bg-secondary-container/20 text-secondary px-3 py-1 rounded-full text-label-md font-bold">En route</span>
+</div>
+<div class="space-y-2 mb-md">
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-2" data-icon="ac_unit">ac_unit</span>
+<span class="text-body-sm font-body-sm">Installation de climatiseur</span>
+</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-2" data-icon="location_on">location_on</span>
+<span class="text-body-sm font-body-sm">Mermoz, Dakar</span>
+</div>
+</div>
+<div class="h-1 bg-outline-variant rounded-full mb-md overflow-hidden">
+<div class="h-full bg-primary w-2/3 shadow-[0_0_8px_rgba(61,229,48,0.5)]"></div>
+</div>
+<button class="w-full bg-primary text-on-primary font-extrabold py-3 rounded-lg active:scale-95 transition-all shadow-lg shadow-primary/20">
+                        Suivre
+                    </button>
+</div>
+</div>
+<!-- Card 3: Terminée -->
+<div class="swipe-container rounded-xl">
+<div class="card-content bg-surface-container/50 border border-outline-variant p-md rounded-xl">
+<div class="flex justify-between items-start mb-sm opacity-70">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Hier • 09:00</span>
+<h3 class="font-headline-sm text-headline-sm mt-1">Fatou Sow</h3>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full text-label-md font-bold">Terminé</span>
+</div>
+<div class="space-y-2 mb-md opacity-70">
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-2" data-icon="bolt">bolt</span>
+<span class="text-body-sm font-body-sm">Maintenance électrique</span>
+</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-2" data-icon="location_on">location_on</span>
+<span class="text-body-sm font-body-sm">Plateau, Dakar</span>
+</div>
+</div>
+<button class="w-full bg-transparent border border-primary text-primary font-bold py-3 rounded-lg hover:bg-primary/5 transition-all">
+                        Laisser un avis
+                    </button>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden by default, used for demonstration) -->
+<section class="hidden flex flex-col items-center justify-center py-20 px-margin-mobile text-center">
+<div class="w-24 h-24 mb-6 bg-surface-container rounded-full flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant" data-icon="event_busy">event_busy</span>
+</div>
+<h2 class="font-headline-md text-headline-md mb-2">Aucune réservation</h2>
+<p class="font-body-md text-on-surface-variant mb-lg max-w-[280px]">Vos réservations apparaîtront ici dès que vous aurez planifié un service.</p>
+<button class="bg-primary text-on-primary font-bold px-8 py-3 rounded-full active:scale-95 transition-transform">
+                Trouver un artisan
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar (from JSON) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container border-t border-outline-variant flex justify-around items-center h-20 pb-safe w-full px-xs">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-md text-label-md">Explorer</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-semibold hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="event_note" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-md text-label-md">Activité</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-md text-label-md">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profil</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Mock Swipe logic
+        document.querySelectorAll('.swipe-container').forEach(container => {
+            let startX = 0;
+            let currentTranslate = 0;
+            const content = container.querySelector('.card-content');
+            
+            container.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                content.style.transition = 'none';
+            });
+
+            container.addEventListener('touchmove', (e) => {
+                const diff = e.touches[0].clientX - startX;
+                // Constraints: limit swipe distance
+                if (Math.abs(diff) < 80) {
+                    currentTranslate = diff;
+                    content.style.transform = `translateX(${currentTranslate}px)`;
+                }
+            });
+
+            container.addEventListener('touchend', () => {
+                content.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                // Snap back
+                content.style.transform = `translateX(0px)`;
+            });
+        });
+
+        // Tab selection logic
+        const tabs = document.querySelectorAll('.sticky button');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('border-b-2', 'border-primary', 'text-primary', 'font-bold');
+                    t.classList.add('text-on-surface-variant', 'font-body-md');
+                });
+                tab.classList.add('border-b-2', 'border-primary', 'text-primary', 'font-bold');
+                tab.classList.remove('text-on-surface-variant', 'font-body-md');
+            });
+        });
+    </script>
+</body></html>
